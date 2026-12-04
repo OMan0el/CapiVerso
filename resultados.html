@@ -1,3 +1,4 @@
+resultados.html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -25,7 +26,10 @@
         <a href="index.html#sobre">Sobre o projeto</a>
       </nav>
 
-      <a href="quiz.html" class="btn-principal">Refazer quiz</a>
+      <div class="topo-acoes">
+        <button type="button" id="btn-tema" class="btn-tema">🌙 Modo escuro</button>
+        <a href="quiz.html" class="btn-principal">Refazer quiz</a>
+      </div>
     </div>
   </header>
 
@@ -73,9 +77,10 @@
 
       <div class="filtros-grupo">
         <button class="filtro-btn ativo" data-filtro="todas">Todas</button>
-        <button class="filtro-btn" data-filtro="Formação Tech">Formação Tech</button>
-        <button class="filtro-btn" data-filtro="Primeiro Emprego">Primeiro Emprego</button>
-        <button class="filtro-btn" data-filtro="Comunidades">Comunidades</button>
+        <button class="filtro-btn" data-filtro="Programação e Desenvolvimento">Programação e Desenvolvimento</button>
+        <button class="filtro-btn" data-filtro="UX/UI Design">UX/UI Design</button>
+        <button class="filtro-btn" data-filtro="Dados e Inteligência Artificial">Dados e Inteligência Artificial</button>
+        <button class="filtro-btn" data-filtro="Redes e Segurança">Redes e Segurança</button>
       </div>
     </section>
 
@@ -102,7 +107,6 @@
   <script src="js/programas.js"></script>
   <script src="js/recomendacao.js"></script>
   <script src="js/resultados.js"></script>
+  <script src="js/tema.js"></script>
 </body>
 </html>
-
-

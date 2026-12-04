@@ -10,7 +10,7 @@ const perguntas = [
     pergunta: "Como você prefere estudar?",
     subtitulo: "Queremos encontrar oportunidades que se encaixem na sua rotina",
     opcoes: [
-      { titulo: "Presencial", descricao: "Nunca fiz cursos ou projetos em tecnologia", valor: "presencial" },
+      { titulo: "Presencial", descricao: "Prefiro aulas presenciais ou semipresenciais", valor: "presencial" },
       { titulo: "Tanto faz", descricao: "Estou aberto(a) a cursos presenciais e online", valor: "hibrido" },
       { titulo: "Online", descricao: "Prefiro estudar pela internet, de onde estiver", valor: "online" }
     ]
@@ -20,44 +20,38 @@ const perguntas = [
     pergunta: "Em qual área você gostaria de aprender?",
     subtitulo: "Escolha a área que mais desperta seu interesse. Vamos encontrar cursos gratuitos que combinem com você!",
     opcoes: [
-      { titulo: "Tecnologia", descricao: "Programação, informática e inovação.", valor: "tecnologia" },
-      { titulo: "Design e Criatividade", descricao: "Design gráfico, edição de vídeo e interfaces.", valor: "design" },
-      { titulo: "Administração e Negócios", descricao: "Gestão, empreendedorismo e finanças.", valor: "gestao" },
-      { titulo: "Marketing Digital e Comunicação", descricao: "Redes Sociais, vendas e produção de conteúdos", valor: "marketing" }
-    ]
-  },
-  {
-    tipo: "multipla",
-    pergunta: "Quais áreas da tecnologia despertam seu interesse?",
-    subtitulo: "Você pode selecionar uma ou mais alternativas abaixo para combinarmos com o seu perfil.",
-    opcoes: [
-      { titulo: "Programação e desenvolvimento", descricao: "Sites, aplicativos, sistemas e lógica de código", valor: "programacao" },
-      { titulo: "UX/UI Design", descricao: "Interfaces digitais, protótipos e experiência", valor: "design" },
+      { titulo: "Programação e Desenvolvimento", descricao: "Criação de sites, aplicativos e sistemas", valor: "programacao" },
       { titulo: "Dados e Inteligência Artificial", descricao: "Análise de dados, automação e IA", valor: "dados" },
-      { titulo: "Redes e infraestrutura", descricao: "Servidores, nuvem e conectividade", valor: "redes" },
-      { titulo: "Segurança da informação", descricao: "Proteção de dados e cibersegurança", valor: "seguranca" },
-      { titulo: "Suporte técnico", descricao: "Atendimento, manutenção e resolução técnica", valor: "suporte" },
-      { titulo: "Ainda não sei qual área escolher", descricao: "Quero explorar opções para descobrir o que combina comigo", valor: "explorar", full: true }
+      { titulo: "Design e Experiência do Usuário", descricao: "Criação de interfaces, protótipos e experiências digitais", valor: "design" },
+      { titulo: "Redes, Segurança e Proteção", descricao: "Infraestrutura e segurança digital", valor: "redes" }
     ]
   },
   {
     tipo: "unica",
-    pergunta: "O que você procura atualmente na área de tecnologia?",
-    subtitulo: "Selecione a opção que melhor representa o seu objetivo principal neste momento.",
+    pergunta: "Quanto tempo você gostaria de dedicar ao curso?",
+    subtitulo: "Escolha a duração que mais combina com sua disponibilidade e seus objetivos.",
     opcoes: [
-      { titulo: "Cursos gratuitos para começar.", descricao: "Aprender os primeiros conceitos sem custo", valor: "iniciante" },
-      { titulo: "Formação profissional na área de tecnologia.", descricao: "Trilhas completas para atuar no mercado", valor: "formacao" },
-      { titulo: "Projetos e programas de capacitação.", descricao: "Vivência prática em iniciativas e bootcamps", valor: "capacitacao" },
-      { titulo: "Estágio na área de tecnologia.", descricao: "Aprender na prática enquanto estudo", valor: "estagio" },
-      { titulo: "Meu primeiro emprego na área de tecnologia.", descricao: "Vaga inicial ou trainee para começar", valor: "emprego" },
-      { titulo: "Ainda estou explorando possibilidades.", descricao: "Conhecer caminhos antes de escolher", valor: "explorar" }
+      { titulo: "Cursos Rápidos", descricao: "Poucos dias ou semanas", valor: "rapido" },
+      { titulo: "Cursos mais longos", descricao: "4 meses ou mais", valor: "longo" },
+      { titulo: "Cursos de média duração", descricao: "1 a 3 meses", valor: "medio" },
+      { titulo: "Não tenho preferência", descricao: "Sem preferência de duração", valor: "indiferente" }
+    ]
+  },
+  {
+    tipo: "unica",
+    pergunta: "Você precisa de materiais de estudo para acompanhar o curso?",
+    subtitulo: "Queremos encontrar cursos que ofereçam recursos para facilitar seu aprendizado.",
+    opcoes: [
+      { titulo: "Sim, preciso de materiais.", descricao: "Gostaria que o curso disponibilizasse materiais de estudo gratuitos", valor: "sim" },
+      { titulo: "Não tenho preferência.", descricao: "Estou aberto(a) a cursos com ou sem materiais", valor: "indiferente" },
+      { titulo: "Não preciso de materiais extras.", descricao: "Consigo acompanhar o curso sem materiais adicionais", valor: "nao" }
     ]
   }
 ];
 
 // pergunta e respostas salvas
 let indiceAtual = 0;
-let respostasUsuario = [null, null, null, [], null];
+let respostasUsuario = [null, null, null, null, null];
 
 // elementos da tela
 const telaIntro = document.getElementById("tela-intro-quiz");
@@ -102,18 +96,32 @@ function mostrarPergunta() {
     const div = document.createElement("div");
     div.className = "campo-idade-box";
     div.innerHTML = `
-      <input type="number" id="input-idade" class="input-idade" min="10" max="99" placeholder="18" value="${respostasUsuario[indiceAtual] || ""}">
+      <input type="number" id="input-idade" class="input-idade" min="15" max="99" step="1" placeholder="18" value="${respostasUsuario[indiceAtual] || ""}">
       <span>anos</span>
       <p class="texto-ajuda">${atual.ajuda}</p>
+      <p id="erro-idade" class="texto-erro oculto"></p>
     `;
     opcoesContainer.appendChild(div);
 
     const inputIdade = document.getElementById("input-idade");
-    inputIdade.addEventListener("input", (e) => {
-      respostasUsuario[indiceAtual] = e.target.value;
+    const erroIdade = document.getElementById("erro-idade");
+
+    // impede digitar sinais negativos, pontos ou letras no campo numérico
+    inputIdade.addEventListener("keydown", (e) => {
+      if (["-", "+", ".", ",", "e", "E"].includes(e.key)) {
+        e.preventDefault();
+      }
     });
+
+    inputIdade.addEventListener("input", (e) => {
+      const apenasDigitos = e.target.value.replace(/\D/g, "").slice(0, 2);
+      e.target.value = apenasDigitos;
+      respostasUsuario[indiceAtual] = apenasDigitos;
+      erroIdade.classList.add("oculto");
+    });
+    
   } else {
-// botões das opções
+    // botões das opções
     const grid = document.createElement("div");
     grid.className = "opcoes-grid";
 
@@ -123,33 +131,19 @@ function mostrarPergunta() {
       botao.className = "opcao-card";
       if (opcao.full) botao.classList.add("full");
 
-      const selecionada = atual.tipo === "multipla"
-        ? respostasUsuario[indiceAtual].includes(opcao.valor)
-        : respostasUsuario[indiceAtual] === opcao.valor;
-
+      const selecionada = respostasUsuario[indiceAtual] === opcao.valor;
       if (selecionada) botao.classList.add("selecionada");
-
-      const classeCheck = atual.tipo === "multipla" ? "check-bolinha quadrado" : "check-bolinha";
 
       botao.innerHTML = `
         <div>
           <strong>${opcao.titulo}</strong>
           <span>${opcao.descricao}</span>
         </div>
-        <div class="${classeCheck}">${selecionada ? "✓" : ""}</div>
+        <div class="check-bolinha">${selecionada ? "✓" : ""}</div>
       `;
 
       botao.addEventListener("click", () => {
-        if (atual.tipo === "multipla") {
-          const lista = respostasUsuario[indiceAtual];
-          if (lista.includes(opcao.valor)) {
-            respostasUsuario[indiceAtual] = lista.filter((item) => item !== opcao.valor);
-          } else {
-            respostasUsuario[indiceAtual].push(opcao.valor);
-          }
-        } else {
-          respostasUsuario[indiceAtual] = opcao.valor;
-        }
+        respostasUsuario[indiceAtual] = opcao.valor;
         mostrarPergunta();
       });
 
@@ -161,6 +155,7 @@ function mostrarPergunta() {
 
   btnProxima.textContent = indiceAtual === total - 1 ? "Ver resultado →" : "Continuar →";
 }
+
 // botão voltar
 btnAnterior.addEventListener("click", () => {
   if (indiceAtual > 0) {
@@ -172,28 +167,34 @@ btnAnterior.addEventListener("click", () => {
   }
 });
 
-btnReiniciar.addEventListener("click", () => {
-  indiceAtual = 0;
-  respostasUsuario = [null, null, null, [], null];
-  mostrarPergunta();
-});
+if (btnReiniciar) {
+  btnReiniciar.addEventListener("click", () => {
+    indiceAtual = 0;
+    respostasUsuario = [null, null, null, null, null];
+    mostrarPergunta();
+  });
+}
+
 // continuar e salvar respostas
 btnProxima.addEventListener("click", () => {
   const atual = perguntas[indiceAtual];
   const resp = respostasUsuario[indiceAtual];
 
-  if (atual.tipo === "numero" && (!resp || Number(resp) <= 0)) {
-    alert("Por favor, digite uma idade válida para continuar.");
-    return;
+  if (atual.tipo === "numero") {
+    const idade = Number(resp);
+    const erroIdade = document.getElementById("erro-idade");
+
+    if (!resp || !Number.isInteger(idade) || idade < 15 || idade > 99) {
+      if (erroIdade) {
+        erroIdade.textContent = "A plataforma é voltada para jovens a partir de 15 anos. Digite uma idade inteira entre 15 e 99.";
+        erroIdade.classList.remove("oculto");
+      }
+      return;
+    }
   }
 
   if (atual.tipo === "unica" && !resp) {
     alert("Por favor, selecione uma opção antes de continuar.");
-    return;
-  }
-
-  if (atual.tipo === "multipla" && resp.length === 0) {
-    alert("Por favor, selecione pelo menos uma opção antes de continuar.");
     return;
   }
 
