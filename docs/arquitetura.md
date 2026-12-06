@@ -68,6 +68,7 @@ Não há etapa de build nem dependências de produção. Servir o diretório por
 │   └── arquitetura.md
 ├── .github/
 │   └── pull_request_template.md
+├── .nojekyll               # disponibilização estática no Pages
 └── README.md
 ```
 
