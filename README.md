@@ -36,11 +36,11 @@ O quiz armazena respostas temporariamente no navegador por meio de `sessionStora
 | Quiz com cinco perguntas e navegação entre elas | ✅ Implementado |
 | Validação de idade e de respostas obrigatórias | ✅ Implementada |
 | Reiniciar/refazer o quiz | ✅ Implementado |
-| Escolha de múltiplas áreas de tecnologia | 🔍 Implementada e testada no [PR #18](../../pull/18); aguardando merge |
+| Escolha de múltiplas áreas de tecnologia | 🔍 Implementada e testada no [PR #18](https://github.com/OMan0el/proa-conecta/pull/18); aguardando merge |
 | Modo claro/escuro, com preferência salva no navegador | ✅ Implementado |
 | Interface da página de resultados e filtros visuais | ✅ Implementada (dados temporários) |
-| Catálogo com ao menos cinco oportunidades reais e links oficiais | ⏳ Pendente — [Issue #8](../../issues/8) |
-| Cálculo de recomendações a partir das respostas | ⏳ Pendente — [Issue #6](../../issues/6) |
+| Catálogo com ao menos cinco oportunidades reais e links oficiais | ⏳ Pendente — [Issue #8](https://github.com/OMan0el/proa-conecta/issues/8) |
+| Cálculo de recomendações a partir das respostas | ⏳ Pendente — [Issue #6](https://github.com/OMan0el/proa-conecta/issues/6) |
 | Tratamento final de ausência de recomendações e acesso sem quiz | ⏳ Pendente — [Issue #6](../../issues/6) |
 
 ### Funcionalidades extras do MVP — protótipos de interface
@@ -101,6 +101,7 @@ Evite abrir os arquivos diretamente via `file://`, pois o comportamento do armaz
 │   └── arquitetura.md
 ├── .github/
 │   └── pull_request_template.md
+├── .nojekyll             # evita processamento Jekyll no Pages
 └── README.md
 ```
 
@@ -108,9 +109,9 @@ Evite abrir os arquivos diretamente via `file://`, pois o comportamento do armaz
 
 - [Protótipo CapiVerso — Desktop (Figma)](https://www.figma.com/design/o7JJwvZQr4oAGTQiROkkPH/CapiVerso---Desktop?node-id=0-1)
 - [Arquitetura técnica](docs/arquitetura.md)
-- [Issues e pendências](../../issues)
-- [Planejamento da Sprint Final — Issue #10](../../issues/10)
-- [Requisitos do MVP — Issue #11](../../issues/11)
+- [Issues e pendências](https://github.com/OMan0el/proa-conecta/issues)
+- [Planejamento da Sprint Final — Issue #10](https://github.com/OMan0el/proa-conecta/issues/10)
+- [Requisitos do MVP — Issue #11](https://github.com/OMan0el/proa-conecta/issues/11)
 
 ## Publicação — GitHub Pages
 
