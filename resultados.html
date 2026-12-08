@@ -14,7 +14,6 @@
         <img src="assets/images/capivara-logo.png" alt="Logo CapiVerso">
         <div>
           CapiVerso
-          <span>Instituto PROA</span>
         </div>
       </a>
 
@@ -27,7 +26,7 @@
 
       <div class="topo-acoes">
         <button type="button" id="btn-tema" class="btn-tema">🌙 Modo escuro</button>
-        <a href="quiz.html" class="btn-principal">Refazer quiz</a>
+        <a href="quiz.html" id="btn-refazer" class="btn-principal">Refazer quiz</a>
       </div>
     </div>
   </header>
@@ -40,64 +39,44 @@
       <a href="quiz.html" class="btn-principal">Responder quiz agora →</a>
     </section>
 
-    <!-- perfil do usuário -->
-    <section class="card-branco grid-2">
+    <!-- topo: título + filtros -->
+    <section id="lista-recomendacoes" class="card-branco hero-resultados">
       <div>
-        <span class="tag-azul">Seu perfil identificado</span>
-        <h1 class="perfil-titulo">Explorador(a) de Tecnologia & Inovação</h1>
-        <p class="perfil-descricao">
-          Suas respostas mostram afinidade com lógica, criação digital e resolução de problemas usando tecnologia. Esse é um ótimo momento para começar em áreas como Desenvolvimento Web, UI/UX Design ou Dados por meio de cursos gratuitos.
-        </p>
+        <span class="tag-azul">Recomendações do seu perfil</span>
+       <h1 id="titulo-resultados" class="perfil-titulo">Instituições para quem quer aprender programação</h1>
+       <p id="descricao-resultados" class="perfil-descricao">
+  Encontre oportunidades para aprender a criar sites, aplicativos, sistemas e desenvolver suas habilidades em programação.
+       </p>
 
-        <div class="tags-linha espaco-baixo">
-          <span class="tag-azul">Desenvolvimento Web</span>
-          <span class="tag-azul">Lógica e Programação</span>
-          <span class="tag-azul">Design de Interfaces</span>
-        </div>
-
-        <div class="tags-linha">
-          <a href="#lista-recomendacoes" class="btn-principal">Ver recomendações ↓</a>
-          <a id="btn-refazer" href="quiz.html" class="btn-secundario">Refazer quiz</a>
+        <div class="filtros-grupo">
+          <button class="filtro-btn" data-filtro="todas">Todas</button>
+          <button class="filtro-btn ativo" data-filtro="Programação e Desenvolvimento">Programação e Desenvolvimento</button>
+          <button class="filtro-btn" data-filtro="UX/UI Design">UX/UI Design</button>
+          <button class="filtro-btn" data-filtro="Dados e Inteligência Artificial">Dados e Inteligência Artificial</button>
+          <button class="filtro-btn" data-filtro="Redes e Segurança">Redes e Segurança</button>
         </div>
       </div>
 
-      <div>
+      <div class="hero-resultados-imagem">
         <img src="assets/images/capivara-acenando.png" alt="Capivara comemorando resultado">
       </div>
     </section>
 
-    <!-- filtros das recomendações -->
-    <section id="lista-recomendacoes" class="filtros-linha">
-      <div class="secao-titulo secao-titulo-sem-margem">
-        <span class="tag-azul espaco-tag">Perfil: Explorador(a) de Tecnologia & Inovação</span>
-        <h2>Instituições, cursos e projetos de tecnologia para você</h2>
-        <p>Selecionamos iniciativas gratuitas e confiáveis na área de tecnologia alinhadas ao seu momento atual para você aprender, praticar e dar o próximo passo.</p>
-      </div>
-
-      <div class="filtros-grupo">
-        <button class="filtro-btn ativo" data-filtro="todas">Todas</button>
-        <button class="filtro-btn" data-filtro="Programação e Desenvolvimento">Programação e Desenvolvimento</button>
-        <button class="filtro-btn" data-filtro="UX/UI Design">UX/UI Design</button>
-        <button class="filtro-btn" data-filtro="Dados e Inteligência Artificial">Dados e Inteligência Artificial</button>
-        <button class="filtro-btn" data-filtro="Redes e Segurança">Redes e Segurança</button>
-      </div>
-    </section>
+    <!-- título da lista + contador -->
+    <div class="lista-cabecalho">
+      <h2>Instituições selecionadas para você</h2>
+      <span id="contador-resultados">Mostrando instituições recomendadas</span>
+    </div>
 
     <!-- cards pelo js -->
-    <div id="lista-resultados" class="grid-3"></div>
+    <div id="lista-resultados" class="lista-resultados"></div>
   </main>
 
   <footer class="rodape">
     <div class="rodape-conteudo">
       <div>
-        <strong>CapiVerso · Instituto PROA</strong>
+        <strong>CapiVerso </strong>
         <span class="rodape-subtexto">Conectando jovens a projetos, educação e oportunidades reais.</span>
-      </div>
-      <div class="rodape-links">
-        <a href="index.html">Início</a>
-        <a href="quiz.html">Introdução ao quiz</a>
-        <a href="resultados.html">Recomendações</a>
-        <a href="index.html#sobre">Sobre o projeto</a>
       </div>
     </div>
   </footer>
@@ -107,5 +86,6 @@
   <script src="js/recomendacao.js"></script>
   <script src="js/resultados.js"></script>
   <script src="js/tema.js"></script>
+  <script src="js/acessibilidade.js" defer></script>
 </body>
 </html>

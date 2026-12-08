@@ -1,143 +1,241 @@
+
 // elementos da tela
 const listaResultados = document.getElementById("lista-resultados");
 const botoesFiltro = document.querySelectorAll(".filtro-btn");
+const contadorResultados = document.getElementById("contador-resultados");
 const btnRefazer = document.getElementById("btn-refazer");
 const avisoSemQuiz = document.getElementById("aviso-sem-quiz");
 
-// lê respostas salvas e mostra aviso se abrir direto
-const respostasSalvas = JSON.parse(sessionStorage.getItem("respostasConecta"));
+// lê as respostas salvas no quiz
+const respostasSalvas = JSON.parse(
+  sessionStorage.getItem("respostasConecta")
+);
 
+// mostra aviso se a pessoa abrir a página sem responder ao quiz
 if (!respostasSalvas && avisoSemQuiz) {
   avisoSemQuiz.classList.remove("oculto");
 }
 
-// exemplos
-const exemplosTemporarios = [
-  {
-    nome: "Trilha Front-End e Lógica",
-    subtitulo: "Programação e Desenvolvimento",
-    categoria: "Programação e Desenvolvimento",
-    area: "programacao",
-    descricao: "Aprenda HTML, CSS, JavaScript e lógica de programação do zero para criar sites e aplicações.",
-    rodape: "Gratuito · Online",
-    link: "#"
+// configura os resultados de acordo com a área escolhida
+const configuracaoAreas = {
+  programacao: {
+    filtro: "Programação e Desenvolvimento",
+    titulo: "Instituições para quem quer aprender programação",
+    descricao:
+      "Encontre oportunidades para aprender a criar sites, aplicativos, sistemas e desenvolver suas habilidades em programação."
   },
-  {
-    nome: "Formação em UX/UI Design",
-    subtitulo: "Design e Experiência do Usuário",
-    categoria: "UX/UI Design",
-    area: "design",
-    descricao: "Domine Figma, pesquisa com usuários, prototipação e design de interfaces digitais.",
-    rodape: "Gratuito · Online",
-    link: "#"
-  },
-  {
-    nome: "Introdução a Dados e IA",
-    subtitulo: "Dados e Inteligência Artificial",
-    categoria: "Dados e Inteligência Artificial",
-    area: "dados",
-    descricao: "Primeiros passos em análise de dados, Python, automação e fundamentos de Inteligência Artificial.",
-    rodape: "Gratuito · Online",
-    link: "#"
-  },
-  {
-    nome: "Fundamentos de Redes e Cibersegurança",
-    subtitulo: "Redes e Segurança",
-    categoria: "Redes e Segurança",
-    area: "redes",
-    descricao: "Entenda infraestrutura de redes, nuvem, proteção de dados e segurança digital.",
-    rodape: "Gratuito · Online",
-    link: "#"
-  }
-];
 
-// puxa lista
-function obterProgramasParaExibir() {
-  if (typeof calcularRecomendacoes === "function" && respostasSalvas) {
-    const recomendados = calcularRecomendacoes(respostasSalvas);
-    if (Array.isArray(recomendados) && recomendados.length > 0) {
-      return recomendados;
-    }
+  dados: {
+    filtro: "Dados e Inteligência Artificial",
+    titulo: "Instituições para quem quer aprender Dados e Inteligência Artificial",
+    descricao:
+      "Encontre oportunidades para aprender análise de dados, automação e inteligência artificial."
+  },
+
+  design: {
+    filtro: "UX/UI Design",
+    titulo: "Instituições para quem quer aprender Design e Experiência do Usuário",
+    descricao:
+      "Encontre oportunidades para aprender sobre criação de interfaces, protótipos e experiências digitais."
+  },
+
+  redes: {
+    filtro: "Redes e Segurança",
+    titulo: "Instituições para quem quer aprender Redes e Segurança",
+    descricao:
+      "Encontre oportunidades para aprender sobre infraestrutura, redes de computadores e segurança digital."
   }
-  return exemplosTemporarios;
+};
+
+// a área escolhida é a terceira resposta do quiz (posição 2)
+const areaEscolhida = respostasSalvas?.[2];
+const configuracaoAtual = configuracaoAreas[areaEscolhida];
+
+// utiliza a lista completa de instituições do programas.js
+function obterProgramasParaExibir() {
+  return typeof catalogoProgramas !== "undefined"
+    ? catalogoProgramas
+    : null;
 }
 
-// verifica se o programa pertence à aba clicada
+// verifica se a instituição pertence à categoria selecionada
 function correspondeAoFiltro(programa, filtro) {
   if (filtro === "todas") return true;
 
-  const mapaAreas = {
-    "Programação e Desenvolvimento": ["programacao", "Programação e Desenvolvimento"],
-    "UX/UI Design": ["design", "UX/UI Design", "Design e Experiência do Usuário"],
-    "Dados e Inteligência Artificial": ["dados", "Dados e Inteligência Artificial"],
-    "Redes e Segurança": ["redes", "seguranca", "Redes e Segurança", "Redes, Segurança e Proteção"]
-  };
-
-  const valoresAceitos = mapaAreas[filtro] || [filtro];
-  const categoriaPrograma = programa.categoria || "";
-  const areaPrograma = programa.area || "";
-  const areasLista = Array.isArray(programa.areas) ? programa.areas : [];
-
   return (
-    valoresAceitos.includes(categoriaPrograma) ||
-    valoresAceitos.includes(areaPrograma) ||
-    areasLista.some((a) => valoresAceitos.includes(a))
+    programa.categoria === filtro ||
+    programa.subtitulo === filtro
   );
 }
 
-// desenha os cards na tela conforme o filtro escolhido
+// atualiza o contador de instituições
+function atualizarContador(total) {
+  if (!contadorResultados) return;
+
+  const palavra =
+    total === 1
+      ? "instituição recomendada"
+      : "instituições recomendadas";
+
+  contadorResultados.textContent =
+    `Mostrando ${total} ${palavra}`;
+}
+
+// monta as tags dos cards usando as informações do rodapé
+function montarTags(programa) {
+  const texto = programa.rodape || "Gratuito";
+
+  const partes = texto
+    .split("·")
+    .map((t) => t.trim())
+    .filter(Boolean)
+    .reverse();
+
+  return partes
+    .map(
+      (t, i) =>
+        `<span class="${i === 0 ? "tag-azul" : "tag-cinza"}">${t}</span>`
+    )
+    .join("");
+}
+
+// exibe os cards de acordo com a categoria selecionada
 function renderizarCards(filtro = "todas") {
-  listaResultados.innerHTML = "";
   const listaBase = obterProgramasParaExibir();
 
-  const filtrados = listaBase.filter((item) => correspondeAoFiltro(item, filtro));
-
-  if (filtrados.length === 0) {
+  // verifica se o catálogo foi carregado
+  if (!listaBase) {
     listaResultados.innerHTML = `
       <article class="card-branco">
-        <h3>Nenhum curso encontrado nessa categoria</h3>
-        <p class="texto-card">Clique em "Todas" para ver todas as oportunidades recomendadas para o seu perfil.</p>
+        <h3>Não foi possível carregar as instituições</h3>
+        <p class="texto-card">
+          Confira se o arquivo js/programas.js existe
+          e se a lista se chama catalogoProgramas.
+        </p>
       </article>
     `;
     return;
   }
 
+  // filtra as instituições
+  let filtrados = listaBase.filter((item) =>
+    correspondeAoFiltro(item, filtro)
+  );
+
+  // na aba "Todas", mostra cada instituição apenas uma vez
+  if (filtro === "todas") {
+    const jaMostradas = new Set();
+
+    filtrados = filtrados.filter((item) => {
+      const chave = item.nome.split(" — ")[0];
+
+      if (jaMostradas.has(chave)) return false;
+
+      jaMostradas.add(chave);
+      return true;
+    });
+  }
+
+  listaResultados.innerHTML = "";
+
+  atualizarContador(filtrados.length);
+
+  // mensagem caso não existam instituições na categoria
+  if (filtrados.length === 0) {
+    listaResultados.innerHTML = `
+      <article class="card-branco">
+        <h3>Nenhuma instituição encontrada nessa categoria</h3>
+        <p class="texto-card">
+          Clique em "Todas" para ver todas as oportunidades.
+        </p>
+      </article>
+    `;
+    return;
+  }
+
+  // cria os cards das instituições
   filtrados.forEach((programa) => {
     const card = document.createElement("article");
     card.className = "card-branco card-programa";
 
     card.innerHTML = `
-      <div>
-        <span class="tag-azul">${programa.categoria || "Tecnologia"}</span>
+      <div class="card-programa-info">
+        <div class="tags-linha">
+          ${montarTags(programa)}
+        </div>
+
         <h3>${programa.nome}</h3>
-        <p class="programa-subtitulo">${programa.subtitulo || programa.instituicao || "Programa gratuito"}</p>
-        <p class="texto-card">${programa.descricao}</p>
+
+        <p class="texto-card">
+          ${programa.descricao}
+        </p>
       </div>
 
-      <div class="card-rodape">
-        <span>${programa.rodape || programa.modalidade || "Gratuito"}</span>
-        <a href="${programa.link || programa.linkOficial || "#"}" target="_blank" rel="noopener noreferrer">Acessar site ↗️</a>
-      </div>
+      <a
+        href="${programa.link || "#"}"
+        class="btn-principal"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Acessar site ↗
+      </a>
     `;
 
     listaResultados.appendChild(card);
   });
 }
 
-// clique botões de filtro
+// controla os botões de filtro
 botoesFiltro.forEach((botao) => {
   botao.addEventListener("click", () => {
-    botoesFiltro.forEach((b) => b.classList.remove("ativo"));
+    botoesFiltro.forEach((b) =>
+      b.classList.remove("ativo")
+    );
+
     botao.classList.add("ativo");
+
     renderizarCards(botao.dataset.filtro);
   });
 });
 
+// botão para refazer o quiz
 if (btnRefazer) {
   btnRefazer.addEventListener("click", () => {
     sessionStorage.removeItem("respostasConecta");
   });
 }
 
-// carrega cards ao abrir a página
-renderizarCards("todas");
+// configura o resultado inicial conforme a área escolhida
+if (configuracaoAtual) {
+  // atualiza o título
+  document.getElementById("titulo-resultados").textContent =
+    configuracaoAtual.titulo;
+
+  // atualiza a descrição
+  document.getElementById("descricao-resultados").textContent =
+    configuracaoAtual.descricao;
+
+  // seleciona automaticamente o filtro correspondente
+  botoesFiltro.forEach((botao) => {
+    botao.classList.remove("ativo");
+
+    if (botao.dataset.filtro === configuracaoAtual.filtro) {
+      botao.classList.add("ativo");
+    }
+  });
+
+  // mostra somente as instituições da área escolhida
+  renderizarCards(configuracaoAtual.filtro);
+
+} else if (respostasSalvas) {
+  // caso a área não seja reconhecida, mostra todas
+  renderizarCards("todas");
+
+} else {
+  // caso a pessoa não tenha respondido ao quiz
+  atualizarContador(0);
+
+  if (listaResultados) {
+    listaResultados.innerHTML = "";
+  }
+}
