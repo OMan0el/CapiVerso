@@ -3,8 +3,9 @@
 // Valores null = não informado na página oficial; não interpretar como ausência de requisito.
 // duracaoCategoria é classificação editorial estimada pela carga horária: até 24h=rápido,
 // 25–60h=médio; mais de 60h ou 4+ meses=longo. NÃO é promessa do tempo de calendário.
-// Material refere-se ao apoio DIDÁTICO digital (módulos, vídeos, labs), não apostilas baixáveis,
-// a não ser quando a descrição esclarece explicitamente downloads.
+// Materiais=true indica apoio explicitamente descrito (labs, infográficos, apostilas, atividades).
+// Materiais=null indica que não foi possível confirmar MATERIAL DE APOIO EXTRA.
+// O conteúdo normal do curso (vídeos/módulos) pode existir mesmo quando materiais=null.
 // Os cursos PROA têm requisitos geográficos/escolares adicionais não coletados pelo quiz.
 const catalogoProgramas = [
   {
@@ -19,7 +20,7 @@ const catalogoProgramas = [
     "cargaHoraria": null,
     "duracaoTexto": "3 meses",
     "duracaoCategoria": "medio",
-    "materiais": true,
+    "materiais": null,
     "materiaisDescricao": "Aulas gravadas; aproximadamente 20 minutos por dia.",
     "idadeMin": 17,
     "idadeMax": 22,
@@ -75,7 +76,7 @@ const catalogoProgramas = [
     "cargaHoraria": 4,
     "duracaoTexto": "4 horas",
     "duracaoCategoria": "rapido",
-    "materiais": true,
+    "materiais": null,
     "materiaisDescricao": "Vídeos gravados e módulos digitais; não foi confirmada apostila para download.",
     "idadeMin": 16,
     "idadeMax": null,
@@ -103,7 +104,7 @@ const catalogoProgramas = [
     "cargaHoraria": 4,
     "duracaoTexto": "4 horas",
     "duracaoCategoria": "rapido",
-    "materiais": true,
+    "materiais": null,
     "materiaisDescricao": "Videoaulas e atividades digitais.",
     "idadeMin": 16,
     "idadeMax": null,
@@ -131,7 +132,7 @@ const catalogoProgramas = [
     "cargaHoraria": 6,
     "duracaoTexto": "6 horas",
     "duracaoCategoria": "rapido",
-    "materiais": true,
+    "materiais": null,
     "materiaisDescricao": "Módulos didáticos digitais na plataforma.",
     "idadeMin": 18,
     "idadeMax": null,
@@ -159,7 +160,7 @@ const catalogoProgramas = [
     "cargaHoraria": 6,
     "duracaoTexto": "6 horas",
     "duracaoCategoria": "rapido",
-    "materiais": true,
+    "materiais": null,
     "materiaisDescricao": "Módulos digitais; materiais físicos não são confirmados como fornecidos.",
     "idadeMin": 18,
     "idadeMax": null,
@@ -216,7 +217,7 @@ const catalogoProgramas = [
     "cargaHoraria": 15,
     "duracaoTexto": "15 horas",
     "duracaoCategoria": "rapido",
-    "materiais": true,
+    "materiais": null,
     "materiaisDescricao": "Três módulos didáticos digitais; material para download não confirmado.",
     "idadeMin": 16,
     "idadeMax": null,
