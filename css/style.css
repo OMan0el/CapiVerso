@@ -856,3 +856,53 @@ input:focus-visible {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Cards de CURSOS — metadados verificáveis e links oficiais */
+.instituicao-curso {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--texto-secundario);
+  margin: 6px 0 10px;
+}
+.detalhes-curso {
+  margin: 16px 0 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+}
+.detalhe-curso {
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-low);
+  overflow-wrap: anywhere;
+}
+.detalhe-curso dt {
+  font-size: 0.76rem;
+  color: var(--texto-secundario);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.detalhe-curso dd {
+  margin: 0;
+  line-height: 1.4;
+  font-size: 0.85rem;
+  color: var(--texto-principal);
+}
+.acesso-curso {
+  flex: 0 0 auto;
+  align-self: flex-start;
+}
+.acesso-curso .btn-principal {
+  display: inline-flex;
+  text-align: center;
+  white-space: normal;
+}
+@media (max-width: 900px) {
+  .card-programa { flex-direction: column; align-items: stretch; }
+}
+@media (max-width: 600px) {
+  .detalhes-curso { grid-template-columns: 1fr; }
+  .acesso-curso { width: 100%; }
+  .acesso-curso .btn-principal { width: 100%; }
+}
