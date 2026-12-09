@@ -27,7 +27,7 @@
 
       <div class="topo-acoes">
         <button type="button" id="btn-tema" class="btn-tema">🌙 Modo escuro</button>
-        <a href="quiz.html" class="btn-principal">Refazer quiz</a>
+        <a href="quiz.html" id="btn-refazer" class="btn-principal">Refazer quiz</a>
       </div>
     </div>
   </header>
@@ -40,51 +40,39 @@
       <a href="quiz.html" class="btn-principal">Responder quiz agora →</a>
     </section>
 
-    <!-- perfil do usuário -->
-    <section class="card-branco grid-2">
-      <div>
-        <span class="tag-azul">Seu perfil identificado</span>
-        <h1 class="perfil-titulo">Explorador(a) de Tecnologia & Inovação</h1>
-        <p class="perfil-descricao">
-          Suas respostas mostram afinidade com lógica, criação digital e resolução de problemas usando tecnologia. Esse é um ótimo momento para começar em áreas como Desenvolvimento Web, UI/UX Design ou Dados por meio de cursos gratuitos.
-        </p>
 
-        <div class="tags-linha espaco-baixo">
-          <span class="tag-azul">Desenvolvimento Web</span>
-          <span class="tag-azul">Lógica e Programação</span>
-          <span class="tag-azul">Design de Interfaces</span>
+    <!-- Os resultados só aparecem se o quiz foi concluído corretamente -->
+    <div id="painel-resultados" class="oculto">
+      <section id="lista-recomendacoes" class="card-branco hero-resultados">
+        <div>
+          <span class="tag-azul">Recomendações baseadas nos seus interesses</span>
+          <h1 id="titulo-resultados" class="perfil-titulo">Oportunidades de tecnologia para você</h1>
+          <p id="descricao-resultados" class="perfil-descricao">
+            Encontre instituições com conteúdos das áreas que você escolheu.
+          </p>
+          <div class="filtros-grupo" role="group" aria-label="Filtrar recomendações por área">
+            <button type="button" class="filtro-btn ativo" data-filtro="todas" aria-pressed="true">Todas</button>
+            <button type="button" class="filtro-btn" data-filtro="programacao" aria-pressed="false">Programação e Desenvolvimento</button>
+            <button type="button" class="filtro-btn" data-filtro="design" aria-pressed="false">UX/UI Design</button>
+            <button type="button" class="filtro-btn" data-filtro="dados" aria-pressed="false">Dados e Inteligência Artificial</button>
+            <button type="button" class="filtro-btn" data-filtro="redes" aria-pressed="false">Redes e Segurança</button>
+          </div>
         </div>
-
-        <div class="tags-linha">
-          <a href="#lista-recomendacoes" class="btn-principal">Ver recomendações ↓</a>
-          <a id="btn-refazer" href="quiz.html" class="btn-secundario">Refazer quiz</a>
+        <div class="hero-resultados-imagem">
+          <img src="assets/images/capivara-acenando.png" alt="Capivara comemorando a descoberta de oportunidades">
         </div>
-      </div>
+      </section>
 
-      <div>
-        <img src="assets/images/capivara-acenando.png" alt="Capivara comemorando resultado">
+      <div class="lista-cabecalho">
+        <h2>Instituições selecionadas para você</h2>
+        <span id="contador-resultados" aria-live="polite"></span>
       </div>
-    </section>
-
-    <!-- filtros das recomendações -->
-    <section id="lista-recomendacoes" class="filtros-linha">
-      <div class="secao-titulo secao-titulo-sem-margem">
-        <span class="tag-azul espaco-tag">Perfil: Explorador(a) de Tecnologia & Inovação</span>
-        <h2>Instituições, cursos e projetos de tecnologia para você</h2>
-        <p>Selecionamos iniciativas gratuitas e confiáveis na área de tecnologia alinhadas ao seu momento atual para você aprender, praticar e dar o próximo passo.</p>
-      </div>
-
-      <div class="filtros-grupo">
-        <button class="filtro-btn ativo" data-filtro="todas">Todas</button>
-        <button class="filtro-btn" data-filtro="Programação e Desenvolvimento">Programação e Desenvolvimento</button>
-        <button class="filtro-btn" data-filtro="UX/UI Design">UX/UI Design</button>
-        <button class="filtro-btn" data-filtro="Dados e Inteligência Artificial">Dados e Inteligência Artificial</button>
-        <button class="filtro-btn" data-filtro="Redes e Segurança">Redes e Segurança</button>
-      </div>
-    </section>
-
-    <!-- cards pelo js -->
-    <div id="lista-resultados" class="grid-3"></div>
+      <p class="aviso-recomendacoes">
+        As indicações consideram seus interesses e as informações disponíveis.
+        Confirme idade, escolaridade, duração, materiais, gratuidade e inscrições no site oficial.
+      </p>
+      <div id="lista-resultados" class="lista-resultados" aria-live="polite"></div>
+    </div>
   </main>
 
   <footer class="rodape">
