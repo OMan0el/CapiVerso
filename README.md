@@ -1,122 +1,124 @@
 # CapiVerso
 
-**Projeto de conclusão do curso Transforme-se 2026 | Instituto PROA + Serasa Experian**
+**Projeto de conclusão — Transforme-se 2026 | Instituto PROA + Serasa Experian**
+
+> Projeto educacional independente desenvolvido por estudantes. O CapiVerso não é uma plataforma oficial de inscrições do Instituto PROA ou da Serasa Experian.
 
 ## Sobre o projeto
 
-O CapiVerso é uma plataforma desenvolvida como projeto de conclusão do curso **Transforme-se 2026**, uma iniciativa do **Instituto PROA em parceria com a Serasa Experian**, voltada à formação e ao desenvolvimento profissional de jovens.
+O **CapiVerso** conecta jovens a oportunidades gratuitas de capacitação em **tecnologia**. A pessoa responde a um quiz e recebe indicações de cursos e programas alinhados a interesses e preferências, com informações de requisitos e links para as páginas oficiais.
 
-A plataforma tem como propósito aproximar jovens de oportunidades gratuitas de educação e desenvolvimento profissional na área de tecnologia. Nossa missão é servir como uma ponte entre pessoas interessadas em se profissionalizar e instituições que oferecem programas de capacitação tecnológica.
+A plataforma foi criada como projeto de conclusão do **Transforme-se 2026**, iniciativa do Instituto PROA em parceria com a Serasa Experian. O objetivo é facilitar a descoberta de oportunidades e aplicar os conhecimentos de front-end, pesquisa, design, testes e colaboração adquiridos durante a formação.
 
-Por meio de um questionário simples e intuitivo, buscamos ajudar nossos usuários a descobrir oportunidades que façam sentido para seus interesses, objetivos e realidade.
+## Objetivo e público
 
-O projeto também representa a aplicação prática dos conhecimentos adquiridos ao longo do curso, envolvendo desenvolvimento Front-End, organização de projetos, colaboração em equipe e resolução de problemas reais por meio da tecnologia.
+- **Objetivo:** aproximar jovens de programas e cursos de tecnologia, com orientação simples e informações transparentes.
+- **Público prioritário:** jovens de 15 a 25 anos. *Observação:* o campo de idade atualmente aceita de 15 a 99 anos; uma mudança de limite depende de decisão da equipe.
+- **Escopo do MVP:** página inicial, quiz de cinco perguntas e recomendações personalizadas, sem backend e sem realizar inscrições.
 
-## Objetivo
+## Tecnologias e ferramentas
 
-Nosso principal objetivo é facilitar o acesso à educação e à qualificação profissional na área de tecnologia, ajudando jovens a identificar oportunidades de aprendizagem compatíveis com seus perfis.
-
-Para isso, utilizamos como proposta central um quiz interativo que analisa as respostas dos usuários e apresenta recomendações de programas educacionais gratuitos.
-
-Queremos ajudar jovens interessados em ingressar no mercado de tecnologia a encontrar oportunidades de aprendizagem que contribuam para seu desenvolvimento pessoal e profissional.
-
-Além disso, buscamos demonstrar como a tecnologia pode ser utilizada para gerar impacto social, promovendo a inclusão digital e ampliando o acesso à informação e à educação.
-
-## Tecnologias utilizadas
-
-As principais tecnologias utilizadas no desenvolvimento do projeto são:
-
-- **HTML5:** estrutura e conteúdo das páginas.
-- **CSS3:** estilização, organização visual e responsividade.
-- **JavaScript:** interatividade, funcionamento do quiz e recomendações.
-
-Para o planejamento, a prototipação e a organização do desenvolvimento, utilizamos também:
-
-- **Figma:** criação da identidade visual e prototipação das interfaces.
-- **Git:** controle de versão do código-fonte.
-- **GitHub:** hospedagem do repositório e colaboração entre os integrantes.
-- **GitHub Projects:** gerenciamento das tarefas e acompanhamento do desenvolvimento.
+- **HTML5:** estrutura semântica das páginas.
+- **CSS3 (Grid e Flexbox):** identidade visual, responsividade e tema claro/escuro.
+- **JavaScript (Vanilla JS):** quiz, validação, classificação de oportunidades e criação dos cards.
+- **Figma:** prototipação de telas e identidade visual.
+- **Git, GitHub, Issues, Pull Requests e GitHub Projects:** organização, versionamento e revisão.
+- **GitHub Pages:** publicação estática.
+- **Acessibilidade:** funcionalidades nativas de teclado e menu mobile, além do widget de acessibilidade incorporado do [PR #20](https://github.com/OMan0el/CapiVerso/pull/20), com a biblioteca externa [accessibility-widgets](https://github.com/sinanisler/accessibility-widgets) (GPL-3.0).
 
 ## Funcionalidades
 
-As principais funcionalidades previstas para a plataforma são:
+**Implementadas na branch `feature/mvp-final-integrado` (PR #21):**
 
-- [ ] **Página inicial:** apresentação do CapiVerso e acesso ao quiz.
-- [ ] **Quiz:** perguntas interativas, registro de respostas e navegação entre perguntas.
-- [ ] **Resultados:** recomendações de programas de tecnologia, informações e links oficiais.
-- [ ] **Refazer quiz:** permitir que o usuário responda novamente às perguntas.
-- [ ] **Validação das respostas:** impedir que o questionário seja finalizado sem responder às perguntas obrigatórias.
+- [x] Página inicial apresentando a proposta e o acesso ao quiz.
+- [x] Quiz com cinco perguntas: idade, modalidade, múltiplas áreas, duração e materiais de estudo.
+- [x] Validação das respostas e possibilidade de voltar/reiniciar.
+- [x] Recomendações calculadas a partir de um catálogo com **20 cursos/programas específicos**, sem cards fictícios.
+- [x] Filtro por área, informações do curso e link para a página oficial.
+- [x] Aplicação de limites etários conhecidos e apresentação dos demais requisitos declarados.
+- [x] Estados para acesso sem quiz e resultados vazios.
+- [x] Tema claro/escuro e layout responsivo; menu mobile nas três páginas principais.
+- [x] Script de acessibilidade integrado às seis páginas.
 
-As funcionalidades serão marcadas como concluídas após sua implementação e validação.
+**Pendências de homologação (antes do merge na `main`):**
+
+- [ ] Verificação visual e de navegação em dispositivos e navegadores reais.
+- [ ] Revisão final de inscrições, links e dados das instituições.
+- [ ] Validar a diferença entre duração em meses no quiz e classificação por carga horária.
+- [ ] QA e aprovação do PR #21 antes de atualizar o GitHub Pages.
+
+As páginas `cadastro.html`, `login.html` e `conta-criada.html` são **demonstrações visuais**, não possuem autenticação, não criam contas e **não fazem parte do fluxo obrigatório** do MVP. Use apenas dados fictícios nelas.
 
 ## Estrutura do projeto
 
-O projeto está organizado em diretórios que separam a estrutura das páginas, os estilos visuais, os recursos gráficos e as funcionalidades JavaScript, facilitando o desenvolvimento colaborativo e a manutenção do código.
-
 ```text
-proa-conecta/
-│
+CapiVerso/
 ├── .github/
 │   └── pull_request_template.md
-│
 ├── assets/
 │   └── images/
-│
+│       └── [capivaras e identidade visual]
 ├── css/
-│
+│   └── style.css
 ├── docs/
-│
+│   └── arquitetura.md
 ├── js/
-│
+│   ├── acessibilidade.js
+│   ├── programas.js
+│   ├── quiz.js
+│   ├── recomendacao.js
+│   ├── resultados.js
+│   └── tema.js
+├── tests/
+│   └── recomendacao.test.js
 ├── index.html
 ├── quiz.html
 ├── resultados.html
 ├── cadastro.html
 ├── login.html
 ├── conta-criada.html
-│
 └── README.md
 ```
 
-### Organização dos arquivos
+**Arquivos principais:** `quiz.js` monta e valida as perguntas; `programas.js` registra os cursos e requisitos; `recomendacao.js` calcula compatibilidade; `resultados.js` monta os cards; `tema.js` gerencia o tema; `acessibilidade.js` carrega a ferramenta de acessibilidade.
 
-- **index.html:** página inicial da plataforma.
-- **quiz.html:** página do questionário interativo.
-- **resultados.html:** página de recomendações.
-- **cadastro.html:** página de cadastro de usuários.
-- **login.html:** página de acesso à conta.
-- **conta-criada.html:** página de confirmação de cadastro.
-- **css/:** arquivos responsáveis pelos estilos visuais da plataforma.
-- **js/:** arquivos JavaScript responsáveis pela interatividade, pelo quiz e pelo sistema de recomendações.
-- **assets/images/:** imagens e recursos gráficos utilizados nas páginas.
-- **docs/:** documentação técnica e de planejamento.
-- **.github/pull_request_template.md:** modelo utilizado para padronizar os Pull Requests.
-- **README.md:** documentação e apresentação geral do projeto.
+Consulte [docs/arquitetura.md](docs/arquitetura.md) para contratos de dados, fluxo, pontuação e limitações.
 
-## Equipe
+## Como executar
 
-O CapiVerso é desenvolvido por uma equipe de estudantes do curso Transforme-se 2026, reunindo diferentes responsabilidades ao longo do planejamento e da implementação da plataforma.
+O MVP é estático: não requer instalação de dependências de produção ou servidor de aplicação. Para testar localmente, na pasta do projeto:
 
-| Nome | Função | GitHub |
-| --- | --- | --- |
-| Pedro Manoel | Tech Lead | [Perfil](https://github.com/OMan0el) |
+```bash
+python3 -m http.server 8000
+```
 
-## Status do projeto
+Abra `http://localhost:8000` no navegador. Usar `file://` pode mudar o comportamento de armazenamento entre páginas.
 
-O CapiVerso está em desenvolvimento como projeto de conclusão do curso **Transforme-se 2026**, do Instituto PROA, em parceria com a Serasa Experian.
+Para executar os testes da lógica (Node.js instalado):
 
-O desenvolvimento ocorre de maneira colaborativa, com a implementação progressiva das funcionalidades, testes e aprimoramentos da plataforma.
+```bash
+node tests/recomendacao.test.js
+```
 
-**Previsão de entrega: 11 de dezembro de 2026.**
+O widget de acessibilidade depende do carregamento de uma biblioteca de terceiros por CDN; se ela estiver indisponível, as demais funções do site continuam acessíveis.
 
----
+## Equipe e participações
 
-### Sobre o Transforme-se 2026
+A equipe atual é formada por **seis estudantes**. A tabela distingue contribuições registradas em PRs de **responsabilidades atribuídas em Issues**, sem pressupor que toda tarefa atribuída esteja concluída.
 
-O **Transforme-se 2026** é uma iniciativa de formação do Instituto PROA em parceria com a Serasa Experian.
+| Integrante | Papel | Participação registrada no projeto | GitHub |
+| --- | --- | --- | --- |
+| **Pedro Manoel** | **Tech Lead** | Definição da arquitetura técnica, organização do repositório e fluxo de PRs, revisão/integração das versões do quiz, preparação da publicação e consolidação do MVP. | [@OMan0el](https://github.com/OMan0el) |
+| **Gabriela** | **Product Owner** | Requisitos funcionais e backlog (Issues [#10](https://github.com/OMan0el/CapiVerso/issues/10) e [#11](https://github.com/OMan0el/CapiVerso/issues/11)); contribuição de seleção múltipla incorporada ao quiz no [PR #18](https://github.com/OMan0el/CapiVerso/pull/18). | [@gabrielawanda](https://github.com/gabrielawanda) |
+| **Juliana** | **UX/UI e Pesquisa** | Protótipos e wireframes ([#4](https://github.com/OMan0el/CapiVerso/issues/4)); sitemap ([#3](https://github.com/OMan0el/CapiVerso/issues/3)); pesquisa e validação de oportunidades e perguntas ([#8](https://github.com/OMan0el/CapiVerso/issues/8), [#9](https://github.com/OMan0el/CapiVerso/issues/9)); interface de resultados e acessibilidade ([PR #20](https://github.com/OMan0el/CapiVerso/pull/20)). | [@Eijuliana2004](https://github.com/Eijuliana2004) |
+| **Rayssa** | **Desenvolvedora Front-End** | Implementação de páginas e interface baseadas no Figma ([PRs #15](https://github.com/OMan0el/CapiVerso/pull/15) e [#17](https://github.com/OMan0el/CapiVerso/pull/17)); estrutura do quiz, perguntas, filtros e modo escuro; contribuição ao fluxo de recomendação ([#6](https://github.com/OMan0el/CapiVerso/issues/6)). | [@rayssasoaresr](https://github.com/rayssasoaresr) |
+| **Caio** | **Desenvolvedor JavaScript** | Participação atribuída na estrutura front-end ([#5](https://github.com/OMan0el/CapiVerso/issues/5)) e na lógica/integração das recomendações ([#6](https://github.com/OMan0el/CapiVerso/issues/6)); tarefas registradas para revisão e integração. | [@scaio7201-dot](https://github.com/scaio7201-dot) |
+| **Thiago** | **QA (Qualidade)** | Plano de testes, definição de critérios de aceitação e verificação de funcionalidade, acessibilidade e responsividade ([#7](https://github.com/OMan0el/CapiVerso/issues/7)). | [@DevGuaxi](https://github.com/DevGuaxi) |
 
-O CapiVerso foi concebido e desenvolvido por estudantes participantes do programa, como aplicação prática dos conhecimentos adquiridos durante a formação.
+> Os créditos acima refletem a equipe e os registros do repositório. A implementação final integrada também contém revisões de código efetuadas na branch do Tech Lead. Issues abertas indicam trabalho ainda sujeito a validação.
 
-O projeto busca unir aprendizado técnico e impacto social, demonstrando como o desenvolvimento de software pode contribuir para ampliar o acesso de jovens a oportunidades educacionais.
+## Situação e entrega
 
-*Projeto educacional desenvolvido por estudantes. O CapiVerso não representa uma plataforma oficial do Instituto PROA ou da Serasa Experian.*
+A plataforma está em revisão final no **[PR #21 — MVP integrado](https://github.com/OMan0el/CapiVerso/pull/21)**. A branch `main` e o GitHub Pages devem ser atualizados somente depois da aprovação e dos testes finais.
+
+**Entrega prevista: 11 de dezembro de 2026.**
