@@ -25,6 +25,17 @@
         <a href="index.html#sobre">Sobre o projeto</a>
       </nav>
 
+      <!-- Navegação móvel nativa: acessível por teclado, sem JavaScript obrigatório -->
+      <details class="menu-mobile">
+        <summary aria-label="Abrir menu de navegação">☰ Menu</summary>
+        <nav class="menu-mobile-links" aria-label="Navegação móvel">
+          <a href="index.html">Início</a>
+          <a href="quiz.html" aria-current="page">Quiz</a>
+          <a href="resultados.html">Recomendações</a>
+          <a href="index.html#sobre">Sobre o projeto</a>
+        </nav>
+      </details>
+
       <div class="topo-acoes">
         <button type="button" id="btn-tema" class="btn-tema">🌙 Modo escuro</button>
         <a href="index.html" class="btn-secundario">← Voltar ao início</a>
@@ -118,5 +129,6 @@
 
   <script src="js/quiz.js"></script>
   <script src="js/tema.js"></script>
+  <script src="js/acessibilidade.js" defer></script>
 </body>
 </html>
