@@ -48,36 +48,74 @@ function criarCard(programa) {
   const card = criarElemento("article", "card-branco card-programa");
   const informacoes = criarElemento("div", "card-programa-info");
   const tags = criarElemento("div", "tags-linha");
-  const areas = programa.areasCorrespondentes || [];
 
-  areas.forEach((area) => tags.appendChild(criarElemento("span", "tag-azul", nomesAreas[area] || area)));
+  if (programa.gratuito) tags.appendChild(criarElemento("span", "tag-azul", "Gratuito"));
+  const areas = programa.areasCorrespondentes || [];
+  if (programa.transversal) tags.appendChild(criarElemento("span", "tag-cinza", "Formação transversal / carreira"));
+  areas.forEach((a) => tags.appendChild(criarElemento("span", "tag-cinza", nomesAreas[a] || a)));
   informacoes.appendChild(tags);
+
   informacoes.appendChild(criarElemento("h3", "", programa.nome));
+  informacoes.appendChild(criarElemento("p", "instituicao-curso", "Instituição: " + programa.instituicao));
   informacoes.appendChild(criarElemento("p", "texto-card", programa.descricao));
-  informacoes.appendChild(criarElemento("p", "programa-subtitulo", programa.rodape || "Consulte as modalidades no site oficial"));
-  informacoes.appendChild(criarElemento("p", "aviso-card", "Confira requisitos e disponibilidade no site oficial."));
+
+  // Expor critérios oficiais; null significa que a fonte não informou.
+  const detalhes = criarElemento("dl", "detalhes-curso");
+  const idade = Number.isInteger(programa.idadeMin)
+    ? (Number.isInteger(programa.idadeMax)
+      ? programa.idadeMin + " a " + programa.idadeMax + " anos"
+      : "A partir de " + programa.idadeMin + " anos")
+    : "Idade mínima não informada no curso";
+  const modalidade = (programa.modalidades || [])
+    .map(m => ({online:"Online", presencial:"Presencial", hibrido:"Semipresencial"}[m] || m)).join(", ") || "A confirmar";
+  const campos = [
+    ["Duração", programa.duracaoTexto || "Não informada"],
+    ["Idade", idade],
+    ["Modalidade", modalidade],
+    ["Materiais de estudo", programa.materiaisDescricao || "Disponibilidade não confirmada"],
+    ["Escolaridade", programa.escolaridade || "Não especificada na página oficial"],
+    ["Outros requisitos", programa.requisitosExtra || "Conferir no site oficial"],
+    ["Inscrições", programa.situacaoInscricoes || "Consultar disponibilidade"]
+  ];
+  campos.forEach(([rotulo,valor]) => {
+    const grupo = criarElemento("div", "detalhe-curso");
+    grupo.appendChild(criarElemento("dt", "", rotulo));
+    grupo.appendChild(criarElemento("dd", "", valor));
+    detalhes.appendChild(grupo);
+  });
+  informacoes.appendChild(detalhes);
+  informacoes.appendChild(criarElemento("p", "aviso-card",
+    "Dados consultados em " + (programa.ultimaVerificacao || "data não informada") +
+    ". Confira condições e inscrição diretamente na instituição."));
   card.appendChild(informacoes);
 
-  // Apenas links HTTPS provenientes do catalogo da pesquisa.
+  const blocoAcesso = criarElemento("div", "acesso-curso");
   try {
     const url = new URL(programa.link);
     if (url.protocol === "https:") {
-      const link = criarElemento("a", "btn-principal", "Acessar site ↗");
+      const etiqueta = programa.statusInscricao === "pre_inscricao"
+        ? "Pré-inscrição 2027 ↗"
+        : programa.statusInscricao === "consultar"
+          ? "Consultar turmas ↗" : "Ver curso oficial ↗";
+      const link = criarElemento("a", "btn-principal", etiqueta);
       link.href = url.href;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.setAttribute("aria-label", "Abrir site oficial de " + programa.nome);
-      card.appendChild(link);
+      link.setAttribute("aria-label", "Abrir a página oficial: " + programa.nome);
+      blocoAcesso.appendChild(link);
+    } else {
+      blocoAcesso.appendChild(criarElemento("p", "aviso-card", "Link oficial indisponível."));
     }
-  } catch (erro) {
-    informacoes.appendChild(criarElemento("p", "texto-card", "Link indisponível. Informe à equipe."));
+  } catch (_erro) {
+    blocoAcesso.appendChild(criarElemento("p", "aviso-card", "Link oficial indisponível."));
   }
+  card.appendChild(blocoAcesso);
   return card;
 }
 
 function atualizarContador(total) {
   if (contadorResultados) {
-    contadorResultados.textContent = total === 1 ? "1 instituição encontrada" : total + " instituições encontradas";
+    contadorResultados.textContent = total === 1 ? "1 curso encontrado" : total + " cursos encontrados";
   }
 }
 
@@ -91,8 +129,8 @@ function renderizarCards(filtro = "todas") {
 
   if (lista.length === 0) {
     listaResultados.appendChild(criarMensagem(
-      "Nenhuma instituição encontrada",
-      "Não encontramos opções nessa categoria com os dados atuais. Experimente Todas ou refaça o quiz."
+      "Nenhum curso encontrado",
+      "Não encontramos cursos nessa categoria com os requisitos conhecidos. Experimente Todas ou refaça o quiz."
     ));
     return;
   }
@@ -125,7 +163,7 @@ if (!respostasSalvas) {
   const areasTexto = areas.map((a) => nomesAreas[a]).filter(Boolean).join(", ");
   const titulo = document.getElementById("titulo-resultados");
   const descricao = document.getElementById("descricao-resultados");
-  if (titulo) titulo.textContent = "Oportunidades nas áreas que você escolheu";
-  if (descricao) descricao.textContent = "Seus interesses: " + areasTexto + ". Priorizamos essas áreas e sua modalidade de estudo. Confira os requisitos e inscrições nos sites oficiais.";
+  if (titulo) titulo.textContent = "Cursos e programas nas áreas que você escolheu";
+  if (descricao) descricao.textContent = "Seus interesses: " + areasTexto + ". Priorizamos cursos por área, modalidade, duração e materiais conhecidos. Os requisitos escolares e de localização devem ser conferidos no site oficial.";
   renderizarCards("todas");
 }
