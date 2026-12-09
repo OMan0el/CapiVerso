@@ -102,20 +102,18 @@ node tests/recomendacao.test.js
 
 O widget de acessibilidade depende do carregamento de uma biblioteca de terceiros por CDN; se ela estiver indisponível, as demais funções do site continuam acessíveis.
 
-## Equipe e participações
+## Equipe
 
-A equipe atual é formada por **seis estudantes**. A tabela distingue contribuições registradas em PRs de **responsabilidades atribuídas em Issues**, sem pressupor que toda tarefa atribuída esteja concluída.
+O CapiVerso é desenvolvido por uma equipe de seis estudantes do Transforme-se 2026.
 
-| Integrante | Papel | Participação registrada no projeto | GitHub |
-| --- | --- | --- | --- |
-| **Pedro Manoel** | **Tech Lead** | Definição da arquitetura técnica, organização do repositório e fluxo de PRs, revisão/integração das versões do quiz, preparação da publicação e consolidação do MVP. | [@OMan0el](https://github.com/OMan0el) |
-| **Gabriela** | **Product Owner** | Requisitos funcionais e backlog (Issues [#10](https://github.com/OMan0el/CapiVerso/issues/10) e [#11](https://github.com/OMan0el/CapiVerso/issues/11)); contribuição de seleção múltipla incorporada ao quiz no [PR #18](https://github.com/OMan0el/CapiVerso/pull/18). | [@gabrielawanda](https://github.com/gabrielawanda) |
-| **Juliana** | **UX/UI e Pesquisa** | Protótipos e wireframes ([#4](https://github.com/OMan0el/CapiVerso/issues/4)); sitemap ([#3](https://github.com/OMan0el/CapiVerso/issues/3)); pesquisa e validação de oportunidades e perguntas ([#8](https://github.com/OMan0el/CapiVerso/issues/8), [#9](https://github.com/OMan0el/CapiVerso/issues/9)); interface de resultados e acessibilidade ([PR #20](https://github.com/OMan0el/CapiVerso/pull/20)). | [@Eijuliana2004](https://github.com/Eijuliana2004) |
-| **Rayssa** | **Desenvolvedora Front-End** | Implementação de páginas e interface baseadas no Figma ([PRs #15](https://github.com/OMan0el/CapiVerso/pull/15) e [#17](https://github.com/OMan0el/CapiVerso/pull/17)); estrutura do quiz, perguntas, filtros e modo escuro; contribuição ao fluxo de recomendação ([#6](https://github.com/OMan0el/CapiVerso/issues/6)). | [@rayssasoaresr](https://github.com/rayssasoaresr) |
-| **Caio** | **Desenvolvedor JavaScript** | Participação atribuída na estrutura front-end ([#5](https://github.com/OMan0el/CapiVerso/issues/5)) e na lógica/integração das recomendações ([#6](https://github.com/OMan0el/CapiVerso/issues/6)); tarefas registradas para revisão e integração. | [@scaio7201-dot](https://github.com/scaio7201-dot) |
-| **Thiago** | **QA (Qualidade)** | Plano de testes, definição de critérios de aceitação e verificação de funcionalidade, acessibilidade e responsividade ([#7](https://github.com/OMan0el/CapiVerso/issues/7)). | [@DevGuaxi](https://github.com/DevGuaxi) |
-
-> Os créditos acima refletem a equipe e os registros do repositório. A implementação final integrada também contém revisões de código efetuadas na branch do Tech Lead. Issues abertas indicam trabalho ainda sujeito a validação.
+| Integrante | Função | GitHub |
+| --- | --- | --- |
+| **Pedro Manoel** | Tech Lead | [@OMan0el](https://github.com/OMan0el) |
+| **Gabriela** | Product Owner | [@gabrielawanda](https://github.com/gabrielawanda) |
+| **Juliana** | UX/UI e Pesquisa | [@Eijuliana2004](https://github.com/Eijuliana2004) |
+| **Rayssa** | Desenvolvedora Front-End | [@rayssasoaresr](https://github.com/rayssasoaresr) |
+| **Caio** | Desenvolvedor JavaScript | [@scaio7201-dot](https://github.com/scaio7201-dot) |
+| **Thiago** | QA (Qualidade) | [@DevGuaxi](https://github.com/DevGuaxi) |
 
 ## Situação e entrega
 
