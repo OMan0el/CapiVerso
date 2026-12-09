@@ -1,81 +1,93 @@
-// Execute com: node tests/recomendacao.test.js
-// Testes simples com bibliotecas nativas do Node, sem npm install.
+// Testes do catálogo oficial e da recomendação. Execute: node tests/recomendacao.test.js
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const assert = require("node:assert/strict");
-
-const raiz = path.join(__dirname, "..");
-const sandbox = vm.createContext({});
+const contexto = vm.createContext({});
 for (const arquivo of ["js/programas.js", "js/recomendacao.js"]) {
-  vm.runInContext(fs.readFileSync(path.join(raiz, arquivo), "utf8"), sandbox, { filename: arquivo });
+  const fonte = fs.readFileSync(path.join(__dirname, "..", arquivo), "utf8");
+  vm.runInContext(fonte, contexto, { filename: arquivo });
 }
-const recomendar = vm.runInContext("calcularRecomendacoes", sandbox);
-const catalogo = vm.runInContext("catalogoProgramas", sandbox);
+const cursos = vm.runInContext("catalogoProgramas", contexto);
+const recomendar = vm.runInContext("calcularRecomendacoes", contexto);
+const respostas = (idade, areas, modalidade="online", duracao="rapido", materiais="sim") =>
+  [String(idade), modalidade, areas, duracao, materiais];
+
 let total = 0;
-function testar(nome, caso) {
-  caso();
-  total++;
-  console.log("OK:", nome);
+function testar(titulo, verificar) {
+  verificar();
+  console.log("OK:", titulo);
+  total += 1;
 }
-
-const r = (areas, modalidade = "online", idade = "18", duracao = "medio", materiais = "sim") =>
-  [idade, modalidade, areas, duracao, materiais];
-
-testar("catálogo consolidado sem duplicatas e links HTTPS", () => {
-  assert.ok(catalogo.length >= 5);
-  assert.equal(new Set(catalogo.map((p) => p.id)).size, catalogo.length);
-  assert.ok(catalogo.every((p) => p.link.startsWith("https://")));
+testar("mínimo de 10 cursos específicos, não instituições genéricas", () => {
+  assert.ok(cursos.length >= 10);
+  assert.equal(new Set(cursos.map(c => c.id)).size, cursos.length);
+  assert.ok(cursos.every(c => c.nome && c.instituicao && c.link && c.duracaoTexto));
 });
-
-testar("múltiplas áreas são consideradas juntas", () => {
-  const saida = recomendar(r(["programacao", "dados"]));
-  assert.ok(saida.length > 0);
-  assert.ok(saida.some((p) => p.areasCorrespondentes.length === 2));
-  assert.ok(saida.every((p) => p.areasCorrespondentes.length > 0));
+testar("links HTTPS para páginas específicas oficiais", () => {
+  assert.ok(cursos.every(c => c.link.startsWith("https://")));
+  assert.ok(cursos.every(c => new URL(c.link).pathname.length > 1));
 });
-
-testar("resultados só aparecem para áreas escolhidas", () => {
-  const saida = recomendar(r(["redes"]));
-  assert.ok(saida.length > 0);
-  assert.ok(saida.every((p) => p.areasCorrespondentes.includes("redes")));
+testar("gratuidade e data de verificação explícitas", () => {
+  assert.ok(cursos.every(c => c.gratuito === true && c.ultimaVerificacao === "2026-12-09"));
 });
-
-testar("preferência presencial influencia a ordem, não exclui", () => {
-  const saida = recomendar(r(["programacao"], "presencial"));
-  assert.ok(saida.find((p) => p.id === "senai-sp").pontuacao >
-            saida.find((p) => p.id === "curso-em-video").pontuacao);
+testar("cada curso declara idade, duração, material, escola e inscrição ou desconhecido", () => {
+  assert.ok(cursos.every(c =>
+    "idadeMin" in c && "idadeMax" in c && "escolaridade" in c &&
+    "materiais" in c && "materiaisDescricao" in c && "situacaoInscricoes" in c &&
+    "duracaoCategoria" in c && "requisitosExtra" in c));
 });
-
-testar("Tanto faz não exclui modalidade", () => {
-  const saida = recomendar(r(["programacao"], "hibrido"));
-  assert.ok(saida.some((p) => p.modalidades.includes("online")));
-  assert.ok(saida.some((p) => p.modalidades.includes("presencial")));
+testar("PROA possui duas formações reais e requisitos etários conhecidos", () => {
+  const proa = cursos.filter(c => c.instituicao === "Instituto PROA");
+  assert.equal(proa.length, 2);
+  assert.ok(proa.every(c => c.idadeMin === 17 && c.idadeMax === 22));
+  assert.ok(proa.some(c => c.statusInscricao === "pre_inscricao"));
 });
-
-testar("materiais desconhecidos não eliminam oportunidades", () => {
-  assert.ok(recomendar(r(["dados"], "online", "18", "medio", "sim")).length > 0);
-  assert.ok(recomendar(r(["dados"], "online", "18", "medio", "nao")).length > 0);
+testar("aos 15 anos não recomenda cursos que exigem 16, 17 ou 18", () => {
+  const r = recomendar(respostas(15, ["programacao", "dados", "design", "redes"]));
+  assert.ok(r.length > 0);
+  assert.ok(r.every(c => c.idadeMin === null || c.idadeMin <= 15));
 });
-
-testar("idade obrigatória confirmada é respeitada", () => {
-  const programa = [{ id: "teste", areas: ["dados"], modalidades: ["online"], idadeMin: 18, idadeMax: 25 }];
-  assert.equal(recomendar(r(["dados"], "online", "15"), programa).length, 0);
-  assert.equal(recomendar(r(["dados"], "online", "18"), programa).length, 1);
+testar("PROA é indicado somente na faixa 17–22", () => {
+  assert.ok(recomendar(respostas(17, ["programacao"])).some(c => c.id === "proa-plataforma"));
+  assert.ok(recomendar(respostas(22, ["programacao"])).some(c => c.id === "proa-proprofissao"));
+  assert.ok(recomendar(respostas(23, ["programacao"])).every(c => !c.id.startsWith("proa-")));
 });
-
-testar("entrada inválida ou catálogo vazio não geram resultados", () => {
-  assert.equal(recomendar(["10", "online", ["dados"], "medio", "sim"]).length, 0);
-  assert.equal(recomendar(r([])).length, 0);
-  assert.equal(recomendar(r(["dados"]), []).length, 0);
+testar("múltiplas áreas são processadas simultaneamente", () => {
+  const r = recomendar(respostas(18, ["programacao", "dados"]));
+  assert.ok(r.some(c => c.areasCorrespondentes.length === 2));
+  assert.ok(r.every(c => c.areasCorrespondentes.length > 0 || c.transversal));
 });
-
-testar("desempate estável pela ordem do catálogo", () => {
-  const iguais = [
-    { id: "a", areas: ["dados"], modalidades: ["online"] },
-    { id: "b", areas: ["dados"], modalidades: ["online"] }
-  ];
-  assert.equal(recomendar(r(["dados"]), iguais)[0].id, "a");
+testar("a área de Design retorna cursos reais de UX", () => {
+  const r = recomendar(respostas(18, ["design"], "online", "medio"));
+  assert.ok(r.some(c => c.id === "evg-ux"));
+  assert.ok(r.some(c => c.id === "evg-app-design"));
+  assert.ok(r.some(c => c.id === "evg-ux-writing"));
 });
-
-console.log("Todos os", total, "testes passaram.");
+testar("preferência por duração média favorece cursos com carga maior", () => {
+  const r = recomendar(respostas(20, ["dados"], "online", "medio", "nao"));
+  assert.ok(r.find(c => c.id === "cisco-data-python").pontuacao >
+            r.find(c => c.id === "cisco-ia-moderna").pontuacao);
+});
+testar("material confirmado é preferido; desconhecido não é excluído", () => {
+  const r = recomendar(respostas(18, ["dados"], "online", "rapido", "sim"));
+  assert.ok(r.some(c => c.materiais === true));
+  assert.ok(recomendar(respostas(18, ["dados"], "online", "rapido", "nao")).length > 0);
+});
+testar("modalidade Tanto faz não exclui cursos online ou híbridos", () => {
+  const r = recomendar(respostas(19, ["programacao"], "hibrido"));
+  assert.ok(r.some(c => c.modalidades.includes("online")));
+  assert.ok(r.some(c => c.modalidades.includes("hibrido")));
+});
+testar("não cria resultados para respostas inválidas ou catálogo vazio", () => {
+  assert.equal(recomendar(respostas(14, ["dados"])).length, 0);
+  assert.equal(recomendar(respostas(18, [])).length, 0);
+  assert.equal(recomendar(respostas(18, ["dados"]), []).length, 0);
+});
+testar("regra etária artificial impede recomendação não elegível", () => {
+  const ficticio = [{id:"x", nome:"Teste", areas:["redes"],idadeMin:18,idadeMax:21,modalidades:["online"]}];
+  assert.equal(recomendar(respostas(17, ["redes"]), ficticio).length, 0);
+  assert.equal(recomendar(respostas(18, ["redes"]), ficticio).length, 1);
+  assert.equal(recomendar(respostas(22, ["redes"]), ficticio).length, 0);
+});
+console.log("Todos os",total,"cenários de teste passaram.");
