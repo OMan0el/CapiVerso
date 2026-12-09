@@ -13,8 +13,8 @@ A plataforma foi criada como projeto de conclusão do **Transforme-se 2026**, in
 ## Objetivo e público
 
 - **Objetivo:** aproximar jovens de programas e cursos de tecnologia, com orientação simples e informações transparentes.
-- **Público prioritário:** jovens de 15 a 25 anos. *Observação:* o campo de idade atualmente aceita de 15 a 99 anos; uma mudança de limite depende de decisão da equipe.
-- **Escopo do MVP:** página inicial, quiz de cinco perguntas e recomendações personalizadas, sem backend e sem realizar inscrições.
+- **Público-alvo:** jovens de 15 a 25 anos.
+- **Escopo do MVP:** página inicial, quiz de cinco perguntas e recomendações personalizadas.
 
 ## Tecnologias e ferramentas
 
@@ -22,32 +22,16 @@ A plataforma foi criada como projeto de conclusão do **Transforme-se 2026**, in
 - **CSS3 (Grid e Flexbox):** identidade visual, responsividade e tema claro/escuro.
 - **JavaScript (Vanilla JS):** quiz, validação, classificação de oportunidades e criação dos cards.
 - **Figma:** prototipação de telas e identidade visual.
-- **Git, GitHub, Issues, Pull Requests e GitHub Projects:** organização, versionamento e revisão.
-- **GitHub Pages:** publicação estática.
-- **Acessibilidade:** funcionalidades nativas de teclado e menu mobile, além do widget de acessibilidade incorporado do [PR #20](https://github.com/OMan0el/CapiVerso/pull/20), com a biblioteca externa [accessibility-widgets](https://github.com/sinanisler/accessibility-widgets) (GPL-3.0).
+- **GitHub:** organização do projeto, versionamento e colaboração entre os integrantes.
+- **GitHub Pages:** publicação do site.
 
 ## Funcionalidades
 
-**Implementadas na branch `feature/mvp-final-integrado` (PR #21):**
-
-- [x] Página inicial apresentando a proposta e o acesso ao quiz.
-- [x] Quiz com cinco perguntas: idade, modalidade, múltiplas áreas, duração e materiais de estudo.
-- [x] Validação das respostas e possibilidade de voltar/reiniciar.
-- [x] Recomendações calculadas a partir de um catálogo com **20 cursos/programas específicos**, sem cards fictícios.
-- [x] Filtro por área, informações do curso e link para a página oficial.
-- [x] Aplicação de limites etários conhecidos e apresentação dos demais requisitos declarados.
-- [x] Estados para acesso sem quiz e resultados vazios.
-- [x] Tema claro/escuro e layout responsivo; menu mobile nas três páginas principais.
-- [x] Script de acessibilidade integrado às seis páginas.
-
-**Pendências de homologação (antes do merge na `main`):**
-
-- [ ] Verificação visual e de navegação em dispositivos e navegadores reais.
-- [ ] Revisão final de inscrições, links e dados das instituições.
-- [ ] Validar a diferença entre duração em meses no quiz e classificação por carga horária.
-- [ ] QA e aprovação do PR #21 antes de atualizar o GitHub Pages.
-
-As páginas `cadastro.html`, `login.html` e `conta-criada.html` são **demonstrações visuais**, não possuem autenticação, não criam contas e **não fazem parte do fluxo obrigatório** do MVP. Use apenas dados fictícios nelas.
+- [x] **Página inicial:** apresentação do CapiVerso e acesso ao quiz.
+- [x] **Quiz:** perguntas interativas, registro de respostas e navegação entre perguntas.
+- [x] **Resultados:** recomendações de cursos de tecnologia, informações e links oficiais.
+- [x] **Refazer quiz:** permitir que o usuário responda novamente às perguntas.
+- [x] **Validação das respostas:** impedir que o questionário seja finalizado sem responder às perguntas obrigatórias.
 
 ## Estrutura do projeto
 
@@ -86,21 +70,9 @@ Consulte [docs/arquitetura.md](docs/arquitetura.md) para contratos de dados, flu
 
 ## Como executar
 
-O MVP é estático: não requer instalação de dependências de produção ou servidor de aplicação. Para testar localmente, na pasta do projeto:
+Acesse o CapiVerso diretamente pelo GitHub Pages:
 
-```bash
-python3 -m http.server 8000
-```
-
-Abra `http://localhost:8000` no navegador. Usar `file://` pode mudar o comportamento de armazenamento entre páginas.
-
-Para executar os testes da lógica (Node.js instalado):
-
-```bash
-node tests/recomendacao.test.js
-```
-
-O widget de acessibilidade depende do carregamento de uma biblioteca de terceiros por CDN; se ela estiver indisponível, as demais funções do site continuam acessíveis.
+**[Acessar CapiVerso](https://oman0el.github.io/CapiVerso/)**
 
 ## Equipe
 
@@ -115,8 +87,6 @@ O CapiVerso é desenvolvido por uma equipe de seis estudantes do Transforme-se 2
 | **Caio** | Desenvolvedor JavaScript | [@scaio7201-dot](https://github.com/scaio7201-dot) |
 | **Thiago** | QA (Qualidade) | [@DevGuaxi](https://github.com/DevGuaxi) |
 
-## Situação e entrega
+## Status e entrega
 
-A plataforma está em revisão final no **[PR #21 — MVP integrado](https://github.com/OMan0el/CapiVerso/pull/21)**. A branch `main` e o GitHub Pages devem ser atualizados somente depois da aprovação e dos testes finais.
-
-**Entrega prevista: 11 de dezembro de 2026.**
+**11 de dezembro de 2026.**
