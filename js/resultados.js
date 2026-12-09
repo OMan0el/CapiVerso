@@ -86,7 +86,7 @@ function renderizarCards(filtro = "todas") {
   listaResultados.replaceChildren();
   const lista = filtro === "todas"
     ? recomendacoes
-    : recomendacoes.filter((p) => Array.isArray(p.areas) && p.areas.includes(filtro));
+    : recomendacoes.filter((p) => Array.isArray(p.areasCorrespondentes) && p.areasCorrespondentes.includes(filtro));
   atualizarContador(lista.length);
 
   if (lista.length === 0) {
