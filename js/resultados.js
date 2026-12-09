@@ -85,8 +85,7 @@ function criarCard(programa) {
   });
   informacoes.appendChild(detalhes);
   informacoes.appendChild(criarElemento("p", "aviso-card",
-    "Dados consultados em " + (programa.ultimaVerificacao || "data não informada") +
-    ". Confira condições e inscrição diretamente na instituição."));
+    "Confira condições e inscrição diretamente na instituição."));
   card.appendChild(informacoes);
 
   const blocoAcesso = criarElemento("div", "acesso-curso");
