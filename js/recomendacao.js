@@ -7,7 +7,7 @@ function respostasValidas(respostas) {
   if (!Array.isArray(respostas) || respostas.length !== 5) return false;
   const [idade, modalidade, areas, duracao, materiais] = respostas;
   const n = Number(idade);
-  return Number.isInteger(n) && n >= 15 && n <= 99 &&
+  return Number.isInteger(n) && n >= 15 && n <= 25 &&
     ["online", "presencial", "hibrido"].includes(modalidade) &&
     Array.isArray(areas) && areas.length > 0 &&
     areas.every(a => ["programacao", "dados", "design", "redes"].includes(a)) &&
