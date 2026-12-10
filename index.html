@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CapiVerso — Seu futuro começa com novas oportunidades</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -26,9 +27,20 @@
         <a href="#sobre">Sobre o projeto</a>
       </nav>
 
+      <!-- Navegação móvel nativa: acessível por teclado, sem JavaScript obrigatório -->
+      <details class="menu-mobile">
+        <summary aria-label="Abrir menu de navegação">☰ Menu</summary>
+        <nav class="menu-mobile-links" aria-label="Navegação móvel">
+          <a href="index.html" aria-current="page">Início</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="resultados.html">Recomendações</a>
+          <a href="index.html#sobre">Sobre o projeto</a>
+        </nav>
+      </details>
+
       <div class="topo-acoes">
         <button type="button" id="btn-tema" class="btn-tema">🌙 Modo escuro</button>
-        <a href="cadastro.html" class="btn-principal">Cadastre-se</a>
+        <a href="cadastro.html" class="btn-principal">Cadastro (demo)</a>
       </div>
     </div>
   </header>
@@ -39,7 +51,7 @@
     <section class="grid-2">
       <div class="hero-texto">
         <h1>Seu futuro começa com novas oportunidades.</h1>
-        <p>Encontre cursos gratuitos de diversas áreas, on-line ou presenciais, e descubra novas possibilidades para aprender.</p>
+        <p>Explore oportunidades de capacitação em tecnologia, online ou presenciais, e descubra novas possibilidades para aprender.</p>
         <a href="quiz.html" class="btn-principal">Encontrar cursos →</a>
       </div>
 
@@ -72,7 +84,7 @@
 
         <article class="card-branco">
           <h3>3. Explore e comece a aprender</h3>
-          <p class="texto-card">Conheça instituições e oportunidades gratuitas de diversas áreas para dar os primeiros passos no seu aprendizado.</p>
+          <p class="texto-card">Conheça instituições e oportunidades de tecnologia para dar os primeiros passos no seu aprendizado.</p>
         </article>
       </div>
     </section>
@@ -85,7 +97,7 @@
 
       <div class="secao-titulo">
         <h2>Sobre o CapiVerso e nosso propósito</h2>
-        <p>O CapiVerso nasceu para tornar mais simples e acolhedora a jornada de quem busca desenvolvimento e formação gratuita, reunindo instituições confiáveis com cursos on-line e presenciais de diversas áreas em um só lugar.</p>
+        <p>O CapiVerso nasceu para tornar mais simples e acolhedora a jornada de quem busca formação em tecnologia, reunindo iniciativas e instituições em um só lugar. Confira a disponibilidade e os requisitos nos sites oficiais.</p>
       </div>
     </section>
 
@@ -124,5 +136,6 @@
   </footer>
 
   <script src="js/tema.js"></script>
+  <script src="js/acessibilidade.js" defer></script>
 </body>
 </html>

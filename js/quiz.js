@@ -71,6 +71,7 @@ const btnReiniciar = document.getElementById("btn-reiniciar");
 
 // troca tela de introdução pelas perguntas
 btnComecar.addEventListener("click", () => {
+  sessionStorage.removeItem("respostasConecta");
   telaIntro.classList.add("oculto");
   telaPerguntas.classList.remove("oculto");
   mostrarPergunta();
@@ -181,6 +182,7 @@ if (btnReiniciar) {
   btnReiniciar.addEventListener("click", () => {
     indiceAtual = 0;
     respostasUsuario = [null, null, [], null, null];
+    sessionStorage.removeItem("respostasConecta");
     mostrarPergunta();
   });
 }

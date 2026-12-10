@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cadastre-se — CapiVerso</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -30,12 +31,12 @@
     <section class="card-branco auth-box">
       <div class="auth-header">
         <img src="assets/images/capivara-logo.png" alt="Mascote CapiVerso" class="sucesso-icone">
-        <h1>Crie sua conta</h1>
-        <p>Cadastre-se gratuitamente para começar sua jornada no CapiVerso.</p>
+        <h1>Cadastro demonstrativo</h1>
+        <p>Protótipo extra do CapiVerso. Nenhuma conta será criada ou salva. Use apenas dados fictícios e não utilize senhas reais.</p>
       </div>
 
       <!-- formúlario cadastro -->
-      <form action="conta-criada.html">
+      <form action="conta-criada.html" autocomplete="off">
         <div class="form-grupo">
           <label for="nome-cadastro">Nome completo</label>
           <input type="text" id="nome-cadastro" class="form-input" placeholder="Ex: Mariana Oliveira" required>
@@ -51,7 +52,7 @@
           <input type="password" id="senha-cadastro" class="form-input" placeholder="Crie uma senha" required>
         </div>
 
-        <button type="submit" class="btn-principal btn-largura-total">Criar conta →</button>
+        <button type="submit" class="btn-principal btn-largura-total">Simular cadastro →</button>
       </form>
 
       <p class="auth-rodape-texto">
@@ -75,5 +76,6 @@
   </footer>
 
   <script src="js/tema.js"></script>
+  <script src="js/acessibilidade.js" defer></script>
 </body>
 </html>

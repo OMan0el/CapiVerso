@@ -1,172 +1,228 @@
-# Arquitetura técnica — PROA Conecta
+# Arquitetura técnica — CapiVerso
 
-**Versão:** 0.1 — proposta para revisão da equipe  
-**Issue relacionada:** #1 — Definir a arquitetura inicial do projeto  
-**Responsável pela proposta:** Tech Lead  
-**Prazo da Sprint 1:** 18/11/2026
+**Versão:** 1.0 — documentação da branch `feature/mvp-final-integrado` (PR #21)  
+**Projeto:** Transforme-se 2026 — Instituto PROA + Serasa Experian  
+**Responsável pela integração:** Tech Lead  
+**Entrega prevista:** 11/12/2026
 
-> **Status:** este documento apresenta a arquitetura inicial proposta. As regras de elegibilidade, perguntas do quiz e pontuação de compatibilidade dependem da pesquisa e da validação da equipe. Elas **não** estão definidas aqui.
+> **Estado do documento:** descreve a implementação **existente na branch do PR #21**, que ainda não representa necessariamente o conteúdo da `main`. A integração final depende da revisão e dos testes do grupo. Recomendação não equivale a garantia de elegibilidade, inscrição aberta ou vaga.
 
-## 1. Objetivo do projeto
+## 1. Propósito e escopo
 
-Desenvolver uma plataforma web que ajude jovens a descobrir oportunidades gratuitas de educação, capacitação e desenvolvimento profissional, a partir de respostas a um quiz. O site apresentará informações sobre programas e links para páginas oficiais; não fará inscrições nem prometerá elegibilidade ou aprovação.
+O **CapiVerso** apresenta a jovens oportunidades gratuitas de capacitação em tecnologia. Uma pessoa responde a cinco perguntas e recebe sugestões ordenadas por compatibilidade, com informações, requisitos conhecidos e links para cursos e programas em sites oficiais.
 
-## 2. Escopo técnico do MVP
+### Fluxo principal do MVP
 
-O MVP terá três páginas:
+1. `index.html`: apresentação do projeto e acesso ao quiz.
+2. `quiz.html`: cinco perguntas, validação, navegação e armazenamento temporário.
+3. `resultados.html`: análise das respostas, filtros por área, cards dos cursos e links oficiais.
 
-1. `index.html` — apresenta a proposta da plataforma e o botão para iniciar o quiz.
-2. `quiz.html` — apresenta as perguntas, registra respostas e permite concluir ou reiniciar o quiz.
-3. `resultados.html` — apresenta programas compatíveis e links oficiais, além da opção para refazer o quiz.
+**Fora do MVP:** autenticação real, contas, armazenamento de usuários no servidor, banco de dados, painel administrativo, IA generativa e efetivação de inscrições. As páginas `cadastro.html`, `login.html` e `conta-criada.html` são **demonstrações de interface** sem sistema de contas, e devem ser sinalizadas como tal.
 
-Não fazem parte do MVP: login, cadastro de usuários, banco de dados, painel administrativo, inteligência artificial ou integração obrigatória com APIs externas.
+## 2. Tecnologias e publicação
 
-## 3. Tecnologias e hospedagem
+| Camada | Implementação |
+| --- | --- |
+| Estrutura e interface | HTML5 semântico e CSS3 (Flexbox, Grid, media queries) |
+| Lógica de aplicação | JavaScript puro, sem framework e sem módulo ES |
+| Persistência do quiz | `sessionStorage` do navegador |
+| Preferência visual | `localStorage` para tema e preferências do widget |
+| Hospedagem | GitHub Pages — páginas estáticas servidas por HTTPS |
+| Versionamento | Git, Issues e Pull Requests no GitHub |
+| Acessibilidade complementar | `js/acessibilidade.js`, reaproveitado do PR #20; biblioteca `accessibility-widgets@2.0.14` via jsDelivr e SRI |
 
-- **HTML5:** estrutura semântica das páginas.
-- **CSS3:** estilos e responsividade (Flexbox e/ou Grid).
-- **JavaScript puro:** quiz, processamento das respostas e apresentação dos resultados.
-- **Git e GitHub:** versionamento, Issues e Pull Requests.
-- **GitHub Pages (proposta):** publicação do site estático.
+O quiz e as recomendações executam **no navegador, sem API de aplicação e sem backend próprio**. O widget de acessibilidade é opcional para o funcionamento do quiz; a biblioteca usa CDN e licença **GPL-3.0**, que precisa ser respeitada na distribuição do projeto. O widget não substitui testes manuais de acessibilidade.
 
-A aplicação será executada no navegador, sem backend próprio nesta versão.
-
-## 4. Estrutura de diretórios proposta
+## 3. Estrutura existente na branch
 
 ```text
-proa-conecta/
+CapiVerso/
+├── .github/
+│   └── pull_request_template.md
+├── assets/
+│   └── images/                  # mascotes e identidade visual
+├── css/
+│   └── style.css
+├── docs/
+│   └── arquitetura.md
+├── js/
+│   ├── acessibilidade.js        # carrega o widget do PR #20
+│   ├── programas.js             # catálogo de cursos e requisitos
+│   ├── quiz.js                  # perguntas, interface e respostas
+│   ├── recomendacao.js          # elegibilidade parcial e pontuação
+│   ├── resultados.js            # filtros, cards e estados de tela
+│   └── tema.js                  # alternância claro/escuro
+├── tests/
+│   └── recomendacao.test.js     # testes automatizados do algoritmo
 ├── index.html
 ├── quiz.html
 ├── resultados.html
-├── css/
-│   └── style.css
-├── js/
-│   ├── quiz.js
-│   ├── programas.js
-│   ├── recomendacao.js
-│   └── resultados.js
-├── assets/
-│   └── images/
-├── docs/
-│   └── arquitetura.md
-├── .github/
-│   └── pull_request_template.md
-├── README.md
-└── CONTRIBUTING.md
+├── cadastro.html                # extra demonstrativo
+├── login.html                   # extra demonstrativo
+├── conta-criada.html            # extra demonstrativo
+└── README.md
 ```
 
-**Nota:** os arquivos `CONTRIBUTING.md` e `.github/pull_request_template.md` constam como parte da estrutura desejada; podem ainda não estar integrados à branch `main`.
+### Responsabilidade dos scripts
 
-## 5. Responsabilidade dos arquivos JavaScript
-
-| Arquivo | Responsabilidade |
+| Script | Papel |
 | --- | --- |
-| `quiz.js` | Renderizar/controlar as perguntas, validar respostas obrigatórias e armazenar as respostas da sessão. |
-| `programas.js` | Manter o catálogo de oportunidades em formato estruturado, com dados verificados pela pesquisa. |
-| `recomendacao.js` | Aplicar requisitos obrigatórios e, posteriormente, calcular/ordenar compatibilidades segundo regras aprovadas. |
-| `resultados.js` | Recuperar respostas da sessão e exibir mensagens e cartões de resultados. |
+| `quiz.js` | Define as cinco perguntas, monta opções, valida entradas, controla navegação e grava respostas da sessão. |
+| `programas.js` | Disponibiliza `catalogoProgramas`, com 20 cursos/programas, áreas, fontes, links e dados confirmados ou desconhecidos. |
+| `recomendacao.js` | Oferece `respostasValidas()` e `calcularRecomendacoes()`, com filtros por idade confirmada e ordenação por preferências. |
+| `resultados.js` | Lê `sessionStorage`, mostra aviso sem quiz, cria cards com `textContent`, filtra áreas e limpa a sessão ao refazer. |
+| `tema.js` | Salva e aplica modo claro/escuro no navegador. |
+| `acessibilidade.js` | Configura e carrega widget de acessibilidade externo com versão e SRI fixados. |
 
-Os desenvolvedores alinharão a forma de importar/compartilhar os dados entre os scripts antes da implementação, para evitar variáveis globais e duplicação da lógica.
+**Ordem obrigatória em `resultados.html`:** `programas.js` → `recomendacao.js` → `resultados.js` → `tema.js`; `acessibilidade.js` é carregado com `defer`. Os arquivos usam variáveis/funções disponíveis globalmente por scripts tradicionais; a ordem é parte do contrato e não deve ser alterada sem refatoração.
 
-## 6. Fluxo da aplicação
+## 4. Fluxo funcional e armazenamento
 
 ```text
-index.html
-   ↓ botão "Começar"
-quiz.html
-   ↓ respostas validadas
-sessionStorage (somente dados necessários à sessão)
-   ↓
-resultados.html
-   ↓ lê respostas + catálogo de programas
-recomendacao.js
-   ↓ filtra elegibilidade e calcula compatibilidade
-resultados.html
-   ↓ cards com informações e links oficiais
-sites das instituições
+index.html ──► quiz.html
+                   │ 5 perguntas obrigatórias
+                   ▼
+            respostasUsuario
+                   │ sessionStorage.setItem("respostasConecta", JSON.stringify(...))
+                   ▼
+            resultados.html
+                   ├── programas.js (catálogo)
+                   ├── recomendacao.js (filtro e pontuação)
+                   └── resultados.js (cards, links, filtros)
+                              │
+                              ▼
+                       sites oficiais
 ```
 
-A página de resultados deverá tratar o acesso direto sem respostas salvas, orientando a pessoa a iniciar o quiz. A opção "Refazer quiz" deve limpar as respostas anteriores relevantes para o quiz.
-
-## 7. Armazenamento e privacidade
-
-- Utilizar **`sessionStorage`** como proposta inicial para transportar as respostas entre `quiz.html` e `resultados.html` na mesma aba e origem.
-- Não solicitar nome completo, CPF, telefone ou endereço para a recomendação.
-- Não enviar as respostas a serviços externos.
-- Não assumir que respostas permanecerão disponíveis após o encerramento da sessão.
-- Testar o fluxo em ambiente servido por HTTP/HTTPS (ex.: GitHub Pages ou servidor local); abrir HTML pelo protocolo `file://` pode ter comportamento diferente.
-
-## 8. Modelo preliminar de dados
-
-A estrutura definitiva dependerá das informações verificadas pelo responsável por Pesquisa e Conteúdo (Issue #8).
-
-Exemplo **ilustrativo** de campos, sem dados reais:
+**Contrato das respostas**: `[idade, modalidade, areas[], duracao, materiais]`
 
 ```javascript
-const programaExemplo = {
-  id: 'programa-exemplo',
-  nome: 'Programa de exemplo',
-  instituicao: 'Instituição fictícia',
-  descricao: 'Descrição ilustrativa',
-  areas: ['tecnologia'],
-  modalidade: 'online',
-  requisitos: {},
-  linkOficial: 'https://example.com',
-  ultimaVerificacao: null
-};
+["18", "online", ["programacao", "dados"], "medio", "sim"]
 ```
 
-**Atenção:** nenhum campo do exemplo deve ser tomado como requisito confirmado de um programa real.
-
-## 9. Política de recomendação (a validar)
-
-1. **Elegibilidade:** primeiro avaliar requisitos obrigatórios **confirmados** de cada oportunidade.
-2. **Compatibilidade:** depois, quando houver critérios definidos, ordenar as opções elegíveis conforme interesses e preferências declarados.
-3. **Informações desconhecidas:** não tratar requisitos não verificados como se estivessem cumpridos; sinalizar incerteza ao usuário, quando necessário.
-4. **Sem resultados:** apresentar uma mensagem clara e a opção de refazer o quiz.
-5. **Transparência:** uma recomendação não garante vaga, inscrição ou aprovação.
-
-**Pendente:** regras específicas de elegibilidade, pesos de pontuação, perguntas e alternativas (Issues #8 e #9, em conjunto com #6 e #11).
-
-## 10. Convenções técnicas propostas
-
-- Nomes de arquivos: letras minúsculas; usar hífen quando necessário.
-- Classes CSS: `kebab-case` (por exemplo, `programa-card`).
-- Variáveis e funções JavaScript: `camelCase` (por exemplo, `calcularCompatibilidade`).
-- Indentação: 2 espaços.
-- HTML semântico e textos alternativos em imagens informativas.
-- Interface navegável por teclado e adaptável a telas pequenas.
-- Evitar estilos inline e duplicação de código.
-- Não integrar alterações diretamente na `main`; usar branches e Pull Requests.
-
-## 11. Fluxo de contribuição proposto
-
-1. Integrante assume uma Issue e altera seu status para **Em andamento**.
-2. Cria uma branch a partir de `main`, nomeada conforme o trabalho (`feature/...`, `fix/...`, `docs/...`).
-3. Faz commits pequenos, com mensagens descritivas.
-4. Abre Pull Request mencionando a Issue relacionada.
-5. Tech Lead ou revisor designado analisa; QA testa quando aplicável.
-6. Após aprovação, o PR é integrado à `main`; a Issue só é encerrada quando seus critérios de aceitação forem atendidos.
-
-## 12. Dependências e decisões pendentes
-
-| Tema pendente | Responsável principal / referência | Impacto |
+| Índice | Campo | Valores aceitos |
 | --- | --- | --- |
-| Catálogo real de oportunidades, requisitos e links | Pesquisa e Conteúdo — Issue #8 | Define campos e regras de elegibilidade. |
-| Perguntas e alternativas definitivas | Pesquisa e Conteúdo — Issue #9 | Define formato de respostas do quiz. |
-| Algoritmo e critérios de pontuação | Desenvolvedor JavaScript — Issue #6 | Define a lógica de recomendação. |
-| Escopo/requisitos aprovados do MVP | Product Owner — Issue #11 | Confirma critérios de aceitação do produto. |
-| Sitemap e wireframes | UX/UI — Issues #3 e #4 | Define detalhes de navegação e interface. |
-| Estratégia de importação dos módulos JavaScript | Tech Lead + Desenvolvedor JavaScript | Evita problemas na integração entre arquivos. |
+| 0 | Idade | Inteiro de 15 a 99, digitado como texto no quiz |
+| 1 | Modalidade | `online`, `presencial`, `hibrido` |
+| 2 | Áreas | Array não vazio com `programacao`, `dados`, `design`, `redes` |
+| 3 | Duração | `rapido`, `medio`, `longo`, `indiferente` |
+| 4 | Materiais | `sim`, `nao`, `indiferente` |
 
-## 13. Critérios para aprovar esta versão da arquitetura
+**Atenção:** a opção `hibrido` do **quiz** significa **“Tanto faz”** (sem restrição de modalidade). O valor `hibrido` do **catálogo** descreve uma formação **semipresencial**. Esses significados distintos são tratados no algoritmo.
 
-- [ ] Três páginas e suas responsabilidades identificadas.
-- [ ] Tecnologias e escopo técnico documentados.
-- [ ] Estrutura de pastas e arquivos proposta.
-- [ ] Fluxo do quiz até os resultados documentado.
-- [ ] Abordagem de armazenamento temporário definida.
-- [ ] Responsabilidades dos módulos JavaScript descritas.
-- [ ] Padrões de desenvolvimento e fluxo de PR registrados.
-- [ ] Decisões dependentes da pesquisa explicitamente sinalizadas.
-- [ ] Documento revisado pelo Tech Lead e compartilhado com os desenvolvedores.
+As respostas são salvas exclusivamente no navegador com a chave `respostasConecta`. Iniciar ou reiniciar o quiz limpa a resposta anteriormente concluída. A página de resultados valida o conteúdo salvo, inclusive JSON malformado, e não mostra cards quando falta uma resposta válida. `Refazer quiz` elimina os dados da sessão.
+
+O `localStorage` é reservado para modo visual e configurações do widget; o site não utiliza armazenamento remoto das respostas nem solicita dados pessoais para calcular recomendações.
+
+## 5. Modelo do catálogo
+
+O arquivo `js/programas.js` contém **20 registros individuais** de cursos/programas, incluindo iniciativas da Fundação Bradesco, Cisco, EV.G e Instituto PROA. Cada registro referencia um curso ou programa específico, não apenas uma instituição genérica.
+
+**Campos principais:**
+
+| Campo | Tipo / semântica |
+| --- | --- |
+| `id`, `nome`, `instituicao`, `descricao` | Identificação, título e apresentação do curso |
+| `areas` | Array de áreas técnicas; vazio quando a formação é transversal |
+| `modalidades` | Array: `online`, `presencial`, `hibrido` |
+| `cargaHoraria` | Horas publicadas ou `null` quando não informadas |
+| `duracaoTexto` | Duração como publicada (ex.: `"40 horas"`, `"6 meses"`) |
+| `duracaoCategoria` | Categoria editorial para o quiz: `rapido`, `medio`, `longo` |
+| `materiais` | `true` para apoio didático confirmado ou `null` quando não confirmado |
+| `materiaisDescricao` | Descrição dos recursos didáticos ou da incerteza |
+| `idadeMin`, `idadeMax` | Idades oficiais confirmadas, ou `null` quando desconhecidas |
+| `escolaridade`, `requisitosExtra` | Condições informadas ou incertezas, sem presumir elegibilidade |
+| `situacaoInscricoes`, `statusInscricao` | Texto de inscrição e categoria operacional; podem mudar |
+| `gratuito` | Gratuidade declarada para o curso/programa |
+| `link`, `fonteOficial` | Página específica do curso e referência institucional |
+| `ultimaVerificacao` | Controle **interno** da atualização dos dados; **não aparece nos cards** |
+| `transversal` | `true` para programa complementar não vinculado a uma área técnica específica |
+
+**Regras de dados:** não inventar limite etário, escolaridade, situação de matrícula, duração ou existência de materiais. `null` significa **informação não confirmada**. Quando a instituição informar novos requisitos, a pesquisa atualiza o registro e o QA revalida o comportamento. A recomendação não substitui os critérios oficiais.
+
+## 6. Algoritmo de recomendação implementado
+
+A função `calcularRecomendacoes(respostas, programas = catalogoProgramas)` retorna cursos válidos **ordenados**. Sua lógica atual:
+
+1. Validar formato e valores de todas as cinco respostas; retornar `[]` quando inválidos.
+2. Selecionar cursos que correspondam a pelo menos uma área escolhida; cursos marcados `transversal` podem participar como opção complementar.
+3. Remover cursos cuja faixa etária **confirmada** exclua o usuário. Idades não informadas não são motivo de exclusão.
+4. Calcular pontuação para ordenação:
+
+| Critério | Pontos |
+| --- | ---: |
+| Cada área selecionada que corresponde ao curso | +10 |
+| Formação transversal | Pontuação-base 1, em vez dos pontos por área |
+| Modalidade exata preferida | +3 |
+| Curso semipresencial com preferência presencial ou online | +1 |
+| Categoria de duração igual à preferência | +2 |
+| Materiais confirmados quando o usuário precisa deles | +1 |
+| Inscrição autoinstrucional, matrícula online ou aberta informada | +0,1 |
+
+As opções `indiferente` não geram bônus nem penalidade. Em caso de empate, preserva-se a **ordem do catálogo**. Essa pontuação classifica **compatibilidade por preferências**, não a qualidade do curso nem a garantia de inscrição.
+
+**Limitação explícita:** escolaridade, localidade e disponibilidade diária **não são perguntas do quiz**; seus requisitos são exibidos nos cards para conferência e não podem ser tratados como elegibilidade já verificada.
+
+## 7. Renderização e navegação
+
+- `resultados.js` cria cards usando APIs do DOM e `textContent`, sem interpolar dados do catálogo como HTML de usuário.
+- Cada card exibe nome do curso, instituição, descrição, duração, idade, modalidade, materiais, escolaridade, demais requisitos e situação de inscrições.
+- O botão abre o **link HTTPS do curso** em nova aba com `rel="noopener noreferrer"`.
+- Filtros de área consideram apenas as áreas que correspondem às respostas selecionadas.
+- Uma sessão ausente/inválida mostra o aviso de quiz não respondido; lista vazia mostra orientação para refazer ou escolher outra área.
+- A data de consulta permanece guardada apenas no catálogo interno, sem aparecer na interface.
+
+### Layout responsivo e acessibilidade
+
+- `css/style.css` contém ajustes para desktop, tablet e celulares até larguras compactas, com regras adicionais em **820 px, 680 px, 600 px, 480 px e 360 px**.
+- Em telas de até **820 px**, a navegação principal é substituída por um `<details>`/`<summary>` **nativo**, acessível por teclado e sem dependência de JavaScript.
+- O quiz e os cards passam para layouts de uma coluna nas resoluções menores; botões e links mantêm alvos de toque apropriados.
+- `js/acessibilidade.js`, recuperado do [PR #20](https://github.com/OMan0el/CapiVerso/pull/20), é referenciado em **todas as seis páginas** e solicita a biblioteca externa com SRI.
+- O estilo inclui indicação visual de foco e redução de movimento para quem ativa essa preferência no sistema.
+
+**Importante:** a existência do widget e das regras responsivas **não significa conformidade WCAG garantida**. Teclado, contraste, leitores de tela, foco e comportamento do menu precisam de testes manuais. O carregamento do CDN e do hash SRI deve ser testado no GitHub Pages com internet.
+
+## 8. Segurança, privacidade e restrições
+
+- O MVP não tem autenticação, banco de dados ou integração com serviços de matrícula.
+- Formulários de demonstração devem pedir apenas **dados fictícios**, sem coletar senhas reais.
+- Preferir `textContent` ao exibir o catálogo e usar URLs HTTPS com destinos oficiais.
+- Evitar anunciar matrícula ou elegibilidade garantidas; essas informações mudam com o tempo.
+- O widget externo é a única dependência JavaScript de terceiros introduzida nesta etapa; se seu CDN falhar, o quiz deve permanecer funcional.
+
+## 9. Testes e publicação
+
+**Testes automatizados:** `tests/recomendacao.test.js`, com **14 cenários** de catálogo e algoritmo, cobrindo limites etários, multicategoria, PROA, UX, preferências, links e entradas inválidas. Execute:
+
+```bash
+node tests/recomendacao.test.js
+```
+
+**Teste local das páginas:**
+
+```bash
+python3 -m http.server 8000
+```
+
+Acesse `http://localhost:8000` e verifique o fluxo `index.html → quiz.html → resultados.html`.
+
+**Checklist de revisão antes de integrar à `main`:**
+
+- [x] Implementação base e 20 registros cadastrados na branch.
+- [x] Script do PR #20 incorporado e referenciado nas seis páginas.
+- [x] Menu móvel nativo implementado para as três páginas do MVP.
+- [x] Descrição de equipe, responsabilidades e arquitetura atualizada.
+- [ ] Testar o widget real carregado por CDN e sua integridade SRI.
+- [ ] Confirmar teclado, menu móvel, filtros e layout nos navegadores/dispositivos reais.
+- [ ] Conferir os links, requisitos e inscrições mais recentes das instituições.
+- [ ] Alinhar a pergunta de duração (semanas/meses) com a classificação por horas do catálogo.
+- [ ] Obter validação do QA, aprovação do Tech Lead e integrar o PR #21.
+- [ ] Conferir GitHub Pages após merge.
+
+## 10. Organização colaborativa
+
+- GitHub **Issues** para requisitos, pesquisa, desenvolvimento e QA.
+- Branches de trabalho com commits descritivos; PR para integração e revisão.
+- O PR #21 já incorpora partes selecionadas da **main** e do **PR #20**. Evitar merges indiscriminados de versões antigas sobre o código integrado.
+- Os créditos e as participações registradas do grupo estão no [README](../README.md).
+- As decisões e lacunas identificadas ficam documentadas; **pendências não significam funcionalidades concluídas**.
