@@ -97,7 +97,7 @@ function mostrarPergunta() {
     const div = document.createElement("div");
     div.className = "campo-idade-box";
     div.innerHTML = `
-      <input type="number" id="input-idade" class="input-idade" min="15" max="99" step="1" placeholder="18" value="${respostasUsuario[indiceAtual] || ""}">
+      <input type="number" id="input-idade" class="input-idade" min="15" max="25" step="1" placeholder="18" value="${respostasUsuario[indiceAtual] || ""}">
       <span>anos</span>
       <p class="texto-ajuda">${atual.ajuda}</p>
       <p id="erro-idade" class="texto-erro oculto"></p>
@@ -196,9 +196,9 @@ btnProxima.addEventListener("click", () => {
     const idade = Number(resp);
     const erroIdade = document.getElementById("erro-idade");
 
-    if (!resp || !Number.isInteger(idade) || idade < 15 || idade > 99) {
+    if (!resp || !Number.isInteger(idade) || idade < 15 || idade > 25) {
       if (erroIdade) {
-        erroIdade.textContent = "A plataforma é voltada para jovens a partir de 15 anos. Digite uma idade inteira entre 15 e 99.";
+        erroIdade.textContent = "A plataforma é voltada para jovens a partir de 15 anos. Digite uma idade inteira entre 15 e 25.";
         erroIdade.classList.remove("oculto");
       }
       return;
