@@ -202,10 +202,40 @@ body.modo-escuro .filtro-btn.ativo {
   border: 1px solid var(--borda-suave);
 }
 
-.btn-secundario:hover,
-.filtro-btn:hover {
+.btn-secundario:hover {
   border-color: var(--roxo-principal);
   color: var(--roxo-principal);
+}
+
+/* Evita hover persistente após toque e mantém contraste dos filtros selecionados. */
+@media (hover: hover) and (pointer: fine) {
+  .filtro-btn:not(.ativo):hover {
+    border-color: var(--roxo-principal);
+    color: var(--roxo-principal);
+  }
+}
+
+.filtro-btn.ativo:hover,
+.filtro-btn.ativo:focus,
+.filtro-btn.ativo:active {
+  background-color: var(--roxo-principal);
+  border-color: var(--roxo-principal);
+  color: #ffffff;
+}
+
+body.modo-escuro .filtro-btn.ativo:hover,
+body.modo-escuro .filtro-btn.ativo:focus,
+body.modo-escuro .filtro-btn.ativo:active {
+  color: #121318;
+}
+
+.filtro-btn {
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* classe usada pelo JS para esconder telas */
@@ -817,8 +847,16 @@ input:focus-visible {
 /* Layout dos cartões: prioridade para telas pequenas e áreas de toque. */
 @media (max-width: 680px) {
   .hero-resultados {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
+
+  .hero-resultados > div { min-width: 0; }
+  .hero-resultados .filtros-grupo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+  .hero-resultados .filtro-btn { width: 100%; }
 
   .hero-resultados-imagem {
     display: none;
