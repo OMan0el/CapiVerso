@@ -118,12 +118,13 @@ function atualizarContador(total) {
   }
 }
 
-function renderizarCards(filtro = "todas") {
+function renderizarCards(filtrosAtivos) {
   if (!listaResultados) return;
   listaResultados.replaceChildren();
-  const lista = filtro === "todas"
+  const lista = filtrosAtivos.includes("todas")
     ? recomendacoes
-    : recomendacoes.filter((p) => Array.isArray(p.areasCorrespondentes) && p.areasCorrespondentes.includes(filtro));
+    : recomendacoes.filter((p) => Array.isArray(p.areasCorrespondentes) &&
+        p.areasCorrespondentes.some((area) => filtrosAtivos.includes(area)));
   atualizarContador(lista.length);
 
   if (lista.length === 0) {
@@ -136,15 +137,18 @@ function renderizarCards(filtro = "todas") {
   lista.forEach((programa) => listaResultados.appendChild(criarCard(programa)));
 }
 
-botoesFiltro.forEach((botao) => {
-  botao.addEventListener("click", () => {
-    botoesFiltro.forEach((b) => {
-      const ativo = b === botao;
-      b.classList.toggle("ativo", ativo);
-      b.setAttribute("aria-pressed", String(ativo));
-    });
-    renderizarCards(botao.dataset.filtro);
+// Na abertura, destacar as áreas escolhidas; depois, cada clique filtra uma área ou Todas.
+function aplicarFiltros(filtrosAtivos) {
+  botoesFiltro.forEach((botao) => {
+    const ativo = filtrosAtivos.includes(botao.dataset.filtro);
+    botao.classList.toggle("ativo", ativo);
+    botao.setAttribute("aria-pressed", String(ativo));
   });
+  renderizarCards(filtrosAtivos);
+}
+
+botoesFiltro.forEach((botao) => {
+  botao.addEventListener("click", () => aplicarFiltros([botao.dataset.filtro]));
 });
 
 if (btnRefazer) {
@@ -164,5 +168,5 @@ if (!respostasSalvas) {
   const descricao = document.getElementById("descricao-resultados");
   if (titulo) titulo.textContent = "Cursos e programas nas áreas que você escolheu";
   if (descricao) descricao.textContent = "Seus interesses: " + areasTexto + ". Priorizamos cursos por área, modalidade, duração e materiais conhecidos. Os requisitos escolares e de localização devem ser conferidos no site oficial.";
-  renderizarCards("todas");
+  aplicarFiltros(areas.length === Object.keys(nomesAreas).length ? ["todas"] : areas);
 }
